@@ -1,0 +1,11 @@
+config:
+  name: __POD__-config
+  data:
+    #EnvApp
+    VAR: '#{VAR}#'
+
+# Values must be encoded as base64 (for example: echo -n 'SOME_SECRET' | base64)
+secret:
+  name: __POD__-secret
+  data:  
+    SECRET: #{SECRET}#
