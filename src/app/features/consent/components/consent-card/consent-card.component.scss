@@ -1,0 +1,175 @@
+@use '../../../../../styles/variables' as *;
+
+.consent-card {
+  background: $bg-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: 0 1px 3px rgba($black, 0.04);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: $spacing-md;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $primary-color;
+    flex-shrink: 0;
+
+    svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__header-content {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $text-color-primary;
+    margin: 0;
+    flex: 1;
+  }
+
+  &__body {
+    margin-bottom: $spacing-md;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    line-height: 1.6;
+    color: $text-color-secondary;
+    margin: 0;
+  }
+
+  &__description-box {
+    background: $bg-light;
+    border-radius: $border-radius-lg;
+    padding: $spacing-md $spacing-lg;
+    margin-bottom: 12px;
+  }
+
+  &__view-mandate-link {
+    display: inline-block;
+    color: $primary-color;
+    text-decoration: underline;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    margin-top: $spacing-sm;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary-color-dark;
+    }
+
+    &:active {
+      color: $primary-color-darker;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    margin-left: auto;
+
+    .btn-primary {
+      background-color: #d32f2f;
+      color: #ffffff;
+      border: 1px solid #d32f2f;
+      border-radius: $border-radius-full;
+
+      &:hover:not(:disabled):not(.disabled) {
+        background-color: #b71c1c;
+        border-color: #b71c1c;
+      }
+    }
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  white-space: nowrap; // ASA 19-02-2026 - Mantiene el texto en una sola línea
+
+  .status-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 0;
+
+    svg {
+      display: block;
+    }
+  }
+
+  &.status-authorized {
+    color: $success-color;
+    
+    .status-icon-circle {
+      width: 18px;
+      height: 18px;
+      
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  &.status-not-authorized {
+    color: $gray-text;
+    
+    .status-icon-circle {
+      width: 16px;
+      height: 16px;
+      
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  &.status-revoked {
+    color: $gray-text;
+    
+    .status-icon-circle {
+      width: 16px;
+      height: 16px;
+      
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+

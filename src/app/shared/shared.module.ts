@@ -5,6 +5,7 @@ import { SecureDomPipe } from './pipes/secure-dom.pipe';
 import { MxdevComponent } from './components/mxdev/mxdev.component';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
     FormsModule,
     DynamicTextComponent,
     MxdevComponent,
-    JsonPipe
+    JsonPipe,
+    RouterModule
   ],
   exports: [
     DynamicTextComponent,
@@ -25,6 +27,7 @@ import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
     ReactiveFormsModule,
     FormsModule,
     MxdevComponent,
+    RouterModule
   ]
 })
 export class SharedModule { }

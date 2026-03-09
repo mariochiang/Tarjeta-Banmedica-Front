@@ -41,6 +41,10 @@ const routes: Routes = [
   {
     path: 'stepper',
     loadChildren: () => import('./modules/stepper/stepper.module').then(m => m.StepperModule)
+  },
+  {
+    path: 'consentimientos',
+    loadChildren: () => import('./features/consent/consent.module').then(m => m.ConsentModule)
   }
 ];
 
