@@ -6,7 +6,7 @@ export const environment = {
   AVATAR: 'https://misdatosmw.app.banmedica.cl/api',
   API_V1: 'v1',
   ISAPRE: 'T',
-  apiUrl: 'https://bff-consent.banmedica.cl/api', // BFF - reemplazar en CI/CD
+  apiUrl: 'https://bff-consent.banmedica.cl', // BFF - reemplazar en CI/CD
   apiTimeout: 20000,
   cleanupTimeout: 25000,
   enableLogging: false,

@@ -36,9 +36,10 @@ export class CarouselComponent implements OnInit {
   }
 
   async ngOnInit() {
-    this.user.update(() => this.userService.getUser());
-    if ( this.user() ) {
-      const carouselData = await this.setCarouselData( this.user() );
+    const user = this.userService.getUser();
+    this.user.set(user);
+    if (user) {
+      const carouselData = await this.setCarouselData(user);
       this.carouselData.update(() => carouselData);
     }
   }
@@ -46,8 +47,9 @@ export class CarouselComponent implements OnInit {
   private async setCarouselData( user: IUser ): Promise< CarouselDataEntry[] > {
 
     const dataCarousel: CarouselDataEntry[] = [];
+    const beneficiarios = user?.beneficiarios ?? [];
 
-    user.beneficiarios.forEach(( b: IBeneficiarie ) => {
+    beneficiarios.forEach(( b: IBeneficiarie ) => {
       const data = new CarouselDataEntry();
       data.name = `${ b.nombres } ${ b.apellidoPaterno } ${ b.apellidoMaterno }`;
       data.rut = b.rut.toString(10);
@@ -56,8 +58,10 @@ export class CarouselComponent implements OnInit {
     });
 
     try {
-      const avatarBase64: string = await this.avatarService.getAvatar( user.rut );
-      dataCarousel.forEach(( b: CarouselDataEntry ) => b.avatar = avatarBase64 );
+      if (user?.rut != null) {
+        const avatarBase64: string = await this.avatarService.getAvatar( user.rut );
+        dataCarousel.forEach(( b: CarouselDataEntry ) => b.avatar = avatarBase64 );
+      }
     } catch (error) {
       console.error('Failed to fetch avatar:', error);
     }

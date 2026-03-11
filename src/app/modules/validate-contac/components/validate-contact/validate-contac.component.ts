@@ -40,10 +40,13 @@ export class ValidateContacComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.user.update( () => this.userService.getUser() );
-    if ( this.user ) {
-      this.validateContactInfoDataEntry.email = this.user().email;
-      this.validateContactInfoDataEntry.phone = this.user().telefono.toString(10);
+    const user = this.userService.getUser();
+    this.user.set(user);
+    if (user?.email != null) {
+      this.validateContactInfoDataEntry.email = user.email;
+    }
+    if (user?.telefono != null) {
+      this.validateContactInfoDataEntry.phone = String(user.telefono);
     }
   }
 

@@ -6,7 +6,7 @@ export const environment = {
   AVATAR: 'http://qa-misdatosmw.apps.ocpdev.banmedica.cl/api',
   API_V1: 'v1',
   ISAPRE: 'B',
-  apiUrl: 'https://bff-consent-qa.banmedica.cl/api',
+  apiUrl: 'https://bff-consent-qa.banmedica.cl',
   apiTimeout: 20000,
   cleanupTimeout: 25000,
   enableLogging: true,

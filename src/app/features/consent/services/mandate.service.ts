@@ -39,8 +39,8 @@ export class MandateService {
     }
 
     return this.consentFacade.getMandate(token).pipe(
-      timeout(environment.mandateTimeout),
-      map(response => {
+      timeout((environment as any).mandateTimeout || 15000),
+      map((response: any) => {
         if (response.url) {
           const sanitizedUrl = this.sanitizer.sanitize(4, response.url) || response.url;
           const urlWithParams = sanitizedUrl.includes('?') 

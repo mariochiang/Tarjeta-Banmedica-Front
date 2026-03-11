@@ -28,11 +28,15 @@ export class TokenInterceptor implements TokenInterceptor, HttpInterceptor {
       this.initializeUser();
     }
 
+    const token = this.sessionService.getToken() ?? '';
+    const moduleId = req.headers.get('x-module') ?? this.sessionService.getModuleId() ?? '';
+    const isapre = req.headers.get('x-isapre') ?? environment?.ISAPRE ?? '';
+
     const authReq = req.clone({
       headers: req.headers
-        .append('Authorization', `Bearer ${ this.sessionService.getToken() }`)
-        .append('x-module', req.headers.get('x-module') || this.sessionService.getModuleId())
-        .append('x-isapre', req.headers.get('x-isapre') || environment.ISAPRE)
+        .append('Authorization', `Bearer ${token}`)
+        .append('x-module', String(moduleId))
+        .append('x-isapre', String(isapre))
         .append('traceability', Guid.newGuid().toString())
     });
 
@@ -54,7 +58,9 @@ export class TokenInterceptor implements TokenInterceptor, HttpInterceptor {
   private async setUser(): Promise<void> {
     try {
       const user = await this.sessionService.getStorageKeyAsync(STORAGE_KEYS.AFILIADO);
-      this.authService.setUser(user);
+      if (user != null) {
+        this.authService.setUser(user);
+      }
     } catch ( error ) {
       console.error('Error setting user:', error);
     }
@@ -63,7 +69,9 @@ export class TokenInterceptor implements TokenInterceptor, HttpInterceptor {
   private async setExecutive(): Promise<void> {
     try {
       const executive = await this.sessionService.getStorageKeyAsync(STORAGE_KEYS.EJECUTIVO);
-      this.authService.setExecutive(executive);
+      if (executive != null) {
+        this.authService.setExecutive(executive);
+      }
       this.isExecutive = !!executive;
     } catch ( error ) {
       this.isExecutive = false;
