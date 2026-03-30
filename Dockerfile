@@ -12,14 +12,15 @@ ARG JFROG_TOKEN=${JFROG_TOKEN}
 # Current version on package.json 18.2.6
 ARG ANGULAR_CLI_VERSION=18.2.6
 
-ENV TZ 'America/Santiago'
+ENV TZ=America/Santiago
+
 RUN apt-get update \
-  && apt-get -y install tzdata \
-  && cp /usr/share/zoneinfo/$TZ /etc/localtime \
-  && apt-get -y remove tzdata \
-  && rm -rf /var/cache/apk/* \
-  && apt-get -y install git \
-  && npm install -g @angular/cli@${ANGULAR_CLI_VERSION}
+  && apt-get install -y tzdata git \
+  && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+  && echo $TZ > /etc/timezone \
+  && npm install -g @angular/cli@${ANGULAR_CLI_VERSION} \
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /ng-app
 
@@ -28,7 +29,7 @@ COPY .npmrc ./
 COPY . .
 
 # Use clean dependencies install (npm ci) instead full install (npm i)
-RUN npm install --fetch-retries=0 --retry=0 -before $(node -e "const d = new Date(); d.setUTCDate(d.getUTCDate() - 6); process.stdout.write(d.toISOString());") \
+RUN npm install --fetch-retries=0 --retry=0 --before $(node -e "const d = new Date(); d.setUTCDate(d.getUTCDate() - 6); process.stdout.write(d.toISOString());") \
  && npm run ${ARG_ANGULAR_BUILD}
 
 ### STAGE 2: Setup ###
@@ -40,16 +41,16 @@ COPY nginx/nginx.conf.tmpl /etc/nginx/conf.d/nginx.conf.tmpl
 
 ## Remove default nginx website, make default.conf writable by OpenShift's user
 RUN set -x \
-	&& rm -rf /usr/share/nginx/html/* \
-	&& chmod go+w /etc/nginx/conf.d/default.conf \
-    && mkdir /usr/share/nginx/html/projectobase
+    && rm -rf /usr/share/nginx/html/* \
+    && chmod go+w /etc/nginx/conf.d/default.conf \
+    && mkdir -p /usr/share/nginx/html/projectobase
 
 ## From 'builder' stage copy over the artifacts in dist folder to default nginx public folder
 COPY --from=builder /ng-app/dist/projectobase /usr/share/nginx/html/projectobase
 
 RUN chmod -R 777 /var/log/nginx /var/cache/nginx /var/run \
-     && chgrp -R 0 /etc/nginx \
-     && chmod -R g+rwX /etc/nginx
+    && chgrp -R 0 /etc/nginx \
+    && chmod -R g+rwX /etc/nginx
 
 EXPOSE 8080
 
