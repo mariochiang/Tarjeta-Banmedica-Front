@@ -45,6 +45,10 @@ const routes: Routes = [
   {
     path: 'consentimientos',
     loadChildren: () => import('./features/consent/consent.module').then(m => m.ConsentModule)
+  },
+  {
+    path: 'beneficios-tarjeta-digital',
+    loadChildren: () => import('./features/digital-benefits/digital-benefits.module').then(m => m.DigitalBenefitsModule)
   }
 ];
 

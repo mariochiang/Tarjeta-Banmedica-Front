@@ -173,6 +173,28 @@
                 }
               ]
             },
+            "preprod-banmedica": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.preprod.banmedica.ts"
+                }
+              ],
+              "baseHref": "/projectobase/",
+              "optimization": false,
+              "sourceMap": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "30kb"
+                }
+              ]
+            },
             "dev-banmedica": {
               "fileReplacements": [
                 {
@@ -229,6 +251,9 @@
             },
             "dev-banmedica": {
               "buildTarget": "projectobase:build:dev-banmedica",
+            },
+            "preprod-banmedica": {
+              "buildTarget": "projectobase:build:preprod-banmedica"
             }
           }
         },

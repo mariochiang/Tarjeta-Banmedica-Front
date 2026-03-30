@@ -12,6 +12,7 @@
     "serve-dev-b": "cp src/theme-banmedica.scss src/theme.scss && ng serve --configuration=dev-banmedica",
     "serve-dev-t": "cp src/theme-vida-tres.scss src/theme.scss && ng serve --configuration=dev-vida-tres",
     "serve-qa-b": "cp src/theme-banmedica.scss src/theme.scss && ng serve --configuration=qa-banmedica",
+    "serve-preprod-b": "cp src/theme-banmedica.scss src/theme.scss && ng serve --configuration=preprod-banmedica",
     "serve-qa-t": "cp src/theme-vida-tres.scss src/theme.scss && ng serve --configuration=qa-vida-tres",
     "build-dev-b": "cp src/theme-banmedica.scss src/theme.scss && ng build --configuration=dev-banmedica",
     "build-dev-t": "cp src/theme-vida-tres.scss src/theme.scss && ng build --configuration=dev-vida-tres",

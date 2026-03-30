@@ -12,6 +12,12 @@ export interface MandateLoadResult {
   blobUrl?: string;
 }
 
+export interface MandateResponse {
+  content: string;
+  mimeType?: string;
+  url?: string;
+}
+
 export const MANDATE_ERROR_MESSAGES = {
   TIMEOUT: 'Tiempo de espera agotado al cargar el documento',
   LOAD_ERROR: 'Error al cargar el mandato',
@@ -39,8 +45,8 @@ export class MandateService {
     }
 
     return this.consentFacade.getMandate(token).pipe(
-      timeout((environment as any).mandateTimeout || 15000),
-      map((response: any) => {
+      timeout(environment.mandateTimeout),
+      map((response: MandateResponse) => {
         if (response.url) {
           const sanitizedUrl = this.sanitizer.sanitize(4, response.url) || response.url;
           const urlWithParams = sanitizedUrl.includes('?') 

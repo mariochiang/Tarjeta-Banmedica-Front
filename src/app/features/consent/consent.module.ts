@@ -1,18 +1,12 @@
 import { NgModule } from '@angular/core';
 import { ConsentRoutingModule } from './consent-routing.module';
-import { ManagePermissionsComponent } from './pages/manage-permissions/manage-permissions.component';
-import { ConsentCardComponent } from './components/consent-card/consent-card.component';
-import { MandateModalComponent } from './components/mandate-modal/mandate-modal.component';
-import { ConsentSharedModule } from './consent-shared.module';
+import { ConsentComponentsModule } from './consent-components.module';
 
+// ASA 23-03-2026
+// Solo ensambla routing de consentimientos; UI compartida se exporta desde ConsentComponentsModule.
 @NgModule({
-  declarations: [
-    ManagePermissionsComponent,
-    ConsentCardComponent,
-    MandateModalComponent
-  ],
   imports: [
-    ConsentSharedModule,
+    ConsentComponentsModule,
     ConsentRoutingModule
   ]
 })

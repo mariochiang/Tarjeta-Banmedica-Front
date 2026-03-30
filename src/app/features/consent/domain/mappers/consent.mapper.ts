@@ -51,7 +51,7 @@ export class ConsentMapper {
     return new Consent({
       token: token,
       id: token,
-      version: undefined,
+      version: dto.version?.trim() || undefined,
       idTipoConsentimiento: undefined,
       nombre: dto.nombre || '',
       descripcion: dto.descripcion || '',

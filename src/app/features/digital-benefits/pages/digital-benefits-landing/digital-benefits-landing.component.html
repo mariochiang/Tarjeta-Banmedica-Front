@@ -1,0 +1,101 @@
+<div class="digital-benefits">
+  <section class="digital-benefits__hero" *ngIf="!showAuthorizedView">
+    <div class="digital-benefits__inner">
+      <h1 class="digital-benefits__title">
+        ¡Buenas noticias! Ya tienes disponible tu Tarjeta Digital de Beneficios
+      </h1>
+      <p class="digital-benefits__lead">
+        Autoriza tu tarjeta y accede a <strong>descuentos exclusivos</strong> en salud, educación,
+        entretención y más. Guárdala en tu billetera digital y llévala contigo en tu celular.
+      </p>
+      <p class="digital-benefits__help">
+        <button type="button" class="digital-benefits__help-link" (click)="onWalletHelpClick($event)">
+          <svg class="digital-benefits__help-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2" fill="#1976d2" opacity="0.9" />
+            <rect x="5" y="8" width="14" height="8" rx="1" fill="#fff" opacity="0.35" />
+          </svg>
+          ¿Qué es una billetera digital?
+        </button>
+      </p>
+      <button
+        type="button"
+        class="btn btn-primary digital-benefits__cta"
+        (click)="openMandateModal()"
+        [disabled]="modalOperationLoading">
+        AUTORIZAR MI TARJETA
+      </button>
+    </div>
+  </section>
+
+  <section class="digital-benefits__categories" *ngIf="!showAuthorizedView" aria-labelledby="digital-benefits-categories-title">
+    <div class="digital-benefits__inner">
+      <h2 id="digital-benefits-categories-title" class="digital-benefits__categories-title">
+        Conoce los descuentos disponibles en distintas categorías
+      </h2>
+      <ul class="digital-benefits__categories-list">
+        <li *ngFor="let cat of categoryLabels" class="digital-benefits__categories-chip">{{ cat }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="digital-benefits__success" *ngIf="showAuthorizedView">
+    <div class="digital-benefits__inner digital-benefits__inner--narrow">
+      <div class="digital-benefits__banner digital-benefits__banner--success" role="status">
+        <span class="digital-benefits__banner-icon" aria-hidden="true">✓</span>
+        <span>Autorizaste tu tarjeta Digital de Beneficios.</span>
+      </div>
+      <div class="digital-benefits__qr-card">
+        <h2 class="digital-benefits__qr-title">
+          Escanea el código QR para guardar tu tarjeta en tu billetera digital
+        </h2>
+        <div class="digital-benefits__qr-placeholder" aria-label="Código QR provisional hasta API Wallet"></div>
+        <p class="digital-benefits__qr-footnote">Tu tarjeta se guardará en</p>
+        <div class="digital-benefits__wallet-badges">
+          <span class="digital-benefits__wallet-badge">Google Wallet</span>
+          <span class="digital-benefits__wallet-badge">Apple Wallet</span>
+        </div>
+        <div class="digital-benefits__wallet-help">
+          <p class="digital-benefits__wallet-help-title">Si no tienes Google Wallet o Apple Wallet instalada:</p>
+          <ol class="digital-benefits__wallet-help-list">
+            <li>Descarga la billetera desde App Store o Google Play</li>
+            <li>Luego vuelve a esta pantalla y escanea el código QR</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="digital-benefits__faq" id="faq-billetera">
+    <div class="digital-benefits__inner">
+      <h2 class="digital-benefits__faq-heading">¿Tienes dudas? Te ayudamos a resolverlas</h2>
+      <ul class="digital-benefits__faq-list">
+        <li *ngFor="let item of faqItems" class="digital-benefits__faq-item" [id]="'faq-' + item.id">
+          <button
+            type="button"
+            class="digital-benefits__faq-question"
+            [attr.aria-expanded]="expandedFaqId === item.id"
+            (click)="toggleFaq(item.id)">
+            <span>{{ item.question }}</span>
+            <span class="digital-benefits__faq-toggle" aria-hidden="true">{{
+              expandedFaqId === item.id ? '−' : '+'
+            }}</span>
+          </button>
+          <div class="digital-benefits__faq-answer" *ngIf="expandedFaqId === item.id">
+            <p>{{ item.answer }}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <app-mandate-modal
+    [consent]="consent"
+    [isOpen]="isModalOpen"
+    [isLoading]="modalOperationLoading"
+    (close)="onModalClose()"
+    (authorize)="onModalAuthorize($event)"
+    (revoke)="onModalClose()">
+  </app-mandate-modal>
+
+  <app-toast></app-toast>
+</div>

@@ -17,7 +17,8 @@ export class ApiConfig {
     permisos: {
       lista: '/api/v1/permisos/lista',
       mandato: '/api/v1/permisos/mandato',
-      authorize: '/api/v1/autorizaciones/consentimiento/autorizar',
+     // authorize: '/api/v1/autorizaciones/consentimiento/autorizar',
+      authorize: '/api/v1/permisos/autorizar',
       revoke: '/api/v1/permisos/revocar'
     }
   } as const;
