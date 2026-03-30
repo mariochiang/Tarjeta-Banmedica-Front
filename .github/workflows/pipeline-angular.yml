@@ -68,7 +68,7 @@ jobs:
           # Nombre del registro de contenedores de Azure.
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }} 
           build_type: "front"
-          npm_build: "true"
+          # npm_build: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token:  ${{ secrets.JFROG_TOKEN }}
