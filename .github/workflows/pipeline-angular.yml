@@ -5,6 +5,7 @@
 
 name: Angular Workflow
 run-name: Angular ${{ github.ref_name }} by ${{ github.actor }}
+
 # El workflow se activará en los siguientes eventos:
 # 1. Push en las ramas "development", "staging", o "production".
 # 2. Manualmente mediante la opción de "workflow_dispatch" en GitHub.
@@ -27,51 +28,46 @@ jobs:
     name: build/node
     permissions:
       # Se otorgan los permisos necesarios para autenticación OIDC, lectura de contenidos del repositorio y para publicar paquetes.
-      id-token: write  # Permite la autenticación con OIDC, necesaria para despliegues en nubes como Azure.
-      contents: read  # Permite leer el contenido del repositorio.
-      packages: write  # Permisos necesrarios para publicar paquetes
+      id-token: write
+      contents: read
+      packages: write
     steps:
       # Acción personalizada para construir el proyecto NestJS
       - uses: banmedilabs/action-build-nodejs@v2.0.3
         with:
-          # Versión de Node Core a utilizar (16)
+          # Versión de Node Core a utilizar
           node-version: '20'
           build-tool: 'npm'
           install-arg: ''
-          # Ruta donde se guardará el artefacto generado (binarios compilados).
+          # Ruta donde se guardará el artefacto generado
           artifact-path: './dist'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: '@banmedica-org'
-          jfrog_token:  ${{ secrets.JFROG_TOKEN }}
-          
+          jfrog_token: ${{ secrets.JFROG_TOKEN }}
+
   # Segundo trabajo: Empujar la imagen Docker a Azure
   push-azure:
-    # Este trabajo depende del trabajo "build-nest" para ejecutarse.
+    # Este trabajo depende del trabajo "build-srv" para ejecutarse.
     needs: build-srv
     environment: ${{ github.ref_name }}
     runs-on: self-al2023-base-org
     name: push-image/aks
     permissions:
-      id-token: write # Permisos necesarios para utilizar OIDC.
-      contents: read  # Permite leer el contenido del repositorio.
+      id-token: write
+      contents: read
       packages: read
     steps:
       # Acción personalizada para construir y enviar la imagen Docker a Azure.
       - uses: banmedilabs/action-azure-push-img@v1.2.7
         with:
-          # Registro de contenedores de Azure.
-          azure_ecr: ${{ secrets.AZURE_ECR }} 
-          # Contraseña del registro.
-          azure_ecr_password: ${{ secrets.AZURE_ECR_PASSWORD }} 
-          # Usuario del registro.
-          azure_ecr_user: ${{ secrets.AZURE_ECR_USER }} 
-          # Nombre del registro de contenedores de Azure.
-          azure_acr_name: ${{ secrets.AZURE_ACR_NAME }} 
+          azure_ecr: ${{ secrets.AZURE_ECR }}
+          azure_ecr_password: ${{ secrets.AZURE_ECR_PASSWORD }}
+          azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
+          azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
           build_type: "front"
-          # npm_build: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
-          jfrog_token:  ${{ secrets.JFROG_TOKEN }}
+          jfrog_token: ${{ secrets.JFROG_TOKEN }}
           build_env: ${{ vars.BUILD_ENV }}
 
   # Tercer trabajo: Generar manifiestos de Kubernetes
@@ -84,51 +80,54 @@ jobs:
     steps:
       # Acción personalizada para generar y revisar manifiestos YAML para Kubernetes.
       - name: Deploy to Kubernetes on OCI
-        uses: banmedilabs/action-helm-manifest@v1.3.6 # Ruta al composite action en tu repositorio.
+        uses: banmedilabs/action-helm-manifest@v1.3.6
         with:
-          dry_run: false # Realiza una revisión previa generando los manifiestos sin desplegar.
-          environment: ${{ github.ref_name }}          
-          liveness-path: /health # Configuración de health check para el contenedor desplegado.
-          liveness-initialDelay: '15' # Espera inicial antes del primer chequeo de vida (segundos).
-          liveness-periodoSeconds: '45' # Intervalo entre chequeos de vida (segundos).
-          liveness-timeoutSeconds: '20' # Tiempo máximo para considerar que el contenedor está vivo (segundos).
+          dry_run: false
+          environment: ${{ github.ref_name }}
+
+          liveness-path: /health
+          liveness-initialDelay: '15'
+          liveness-periodoSeconds: '45'
+          liveness-timeoutSeconds: '20'
+
           readiness-path: /health
           readiness-initialDelay: 60
           readiness-periodoSeconds: 300
           readiness-timeoutSeconds: 5
           readiness-failureThreshold: 3
 
-    # Configuración de recursos para los contenedores.
-          cpu-base: '150m' # CPU base asignada al contenedor.
-          memory-base: '128Mi' # Memoria base asignada al contenedor.
-          cpu-limit: '250m' # Límite máximo de CPU asignada al contenedor.
-          memory-limit: '256Mi' # Límite máximo de memoria asignada al contenedor.
+          # Configuración de recursos para los contenedores.
+          cpu-base: '150m'
+          memory-base: '128Mi'
+          cpu-limit: '250m'
+          memory-limit: '256Mi'
 
-    # Configuración de plataforma Kubernetes.
-          namespace: 'template' # Espacio de nombres donde se desplegarán los recursos.
-#          node-selector: 'comn-app' # (Opcional) Selector de nodos si se requiere.
-          path-values: 'helm/values.yml' # Ruta al archivo de valores Helm.
-          helm-tmpl: 'ebm-tmpl-node-front' # Plantilla de Helm para generar los manifiestos.
-          registry-name: ${{ vars.REGISTRY_NAME }} # Registro de contenedores de Azure.
+          # Configuración de plataforma Kubernetes.
+          namespace: 'transversales'
+#          node-selector: 'comn-app'
+          path-values: 'helm/values.yml'
+          helm-tmpl: 'ebm-tmpl-node-front'
+          registry-name: ${{ vars.REGISTRY_NAME }}
 
-    # Variables y secretos necesarios para autenticación con OCI y Kubernetes.
-          k8s_secrets: ${{ toJSON(secrets) }} # Secretos de Kubernetes.
-          k8s_configmap: ${{ toJSON(vars) }} # ConfigMap de Kubernetes.
-          gh_pt: ${{ secrets.GH_PT }} # Token de GitHub para autenticación.
-          azure_ecr: ${{ secrets.AZURE_ECR }} # Registro de contenedores de Azure.
-          image_pull_secrets: 'azureregistryisapre' # Secretos para obtener imágenes de Azure.
+          # Variables y secretos necesarios para autenticación con OCI y Kubernetes.
+          k8s_secrets: ${{ toJSON(secrets) }}
+          k8s_configmap: ${{ toJSON(vars) }}
+          gh_pt: ${{ secrets.GH_PT }}
+          azure_ecr: ${{ secrets.AZURE_ECR }}
+          image_pull_secrets: 'azureregistryisapre'
           build_env: ${{ vars.BUILD_ENV }}
 
-    # Configuración del Ingress para el tráfico HTTP.
-          ingress-class-name: 'nginx-internal' # Clase del controlador Ingress.
-          ingress-host: ${{ vars.INGRESS_HOST }} # Host del Ingress.
-          ingress-path: '["/"]' # Ruta que manejará el Ingress.
-          ingress-enabled: true # Habilitar Ingress para esta aplicación.
+          # Configuración del Ingress para el tráfico HTTP.
+          ingress-class-name: 'nginx-internal'
+          ingress-host: ${{ vars.INGRESS_HOST }}
+          ingress-path: |
+            - /
+          ingress-enabled: true
           ingress-tls: true
-          ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}          
-          service-port: '8080' # Puerto del servicio.
+          ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
+          service-port: '8080'
 
-   # Configuración HPA
+          # Configuración HPA
           hpa-max-replicas: ${{ vars.HPA_MAX_REPLICAS }}
           hpa-min-replicas: ${{ vars.HPA_MIN_REPLICAS }}
           hpa-memory-averageUtilization: ${{ vars.HPA_MEMORY_AVERAGE_UTILIZATION }}
@@ -144,17 +143,17 @@ jobs:
     steps:
       # Acción personalizada para desplegar en Kubernetes usando ArgoCD.
       - name: Deploy to Kubernetes on Azure
-        uses: banmedilabs/action-argocd-deploy@v1.0.2  # Ruta al composite action en tu repositorio
+        uses: banmedilabs/action-argocd-deploy@v1.0.2
         with:
           # Define el entorno según la rama (desarrollo, staging o producción).
-          environment: ${{ github.ref_name }} 
+          environment: ${{ github.ref_name }}
           # Espacio de nombres donde se desplegará la aplicación.
-          app_namespace: 'tmpl' 
+          app_namespace: 'transversales'
           # Creates the YAML manifest for review, without performing the actual deployment in Kubernetes
-          organization_name: 'banmedica-org' 
+          organization_name: 'banmedica-org'
           # Nombre del repositorio actual.
-          repo_name: ${{ github.repository }} 
+          repo_name: ${{ github.repository }}
           # Clave SSH privada para acceder al repositorio.
-          config_ssh_private_key: ${{ secrets.CONFIG_SSH_PRIVATE_KEY }} 
+          config_ssh_private_key: ${{ secrets.CONFIG_SSH_PRIVATE_KEY }}
           # Token de GitHub para autenticación.
-          gh_pat: ${{ secrets.GH_PT }} 
+          gh_pat: ${{ secrets.GH_PT }}
