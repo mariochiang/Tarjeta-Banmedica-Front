@@ -122,8 +122,7 @@ jobs:
     # Configuración del Ingress para el tráfico HTTP.
           ingress-class-name: 'nginx-internal' # Clase del controlador Ingress.
           ingress-host: ${{ vars.INGRESS_HOST }} # Host del Ingress.
-          ingress-path: |  # Ruta que manejará el Ingress.
-            - /
+          ingress-path: "['/']" # Ruta que manejará el Ingress.
           ingress-enabled: true # Habilitar Ingress para esta aplicación.
           ingress-tls: true
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}          
