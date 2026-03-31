@@ -34,6 +34,11 @@ RUN set -x \
     && chmod go+w /etc/nginx/conf.d/default.conf \
     && mkdir -p /usr/share/nginx/html/projectobase
 
+RUN apk add --no-cache wget tar \
+    && wget https://github.com/jwilder/dockerize/releases/download/v0.6.1/dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
+    && tar -C /usr/local/bin -xzvf dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
+    && rm dockerize-alpine-linux-amd64-v0.6.1.tar.gz
+
 COPY --from=builder /ng-app/dist/projectobase /usr/share/nginx/html/projectobase
 
 RUN chmod -R 777 /var/log/nginx /var/cache/nginx /var/run \
