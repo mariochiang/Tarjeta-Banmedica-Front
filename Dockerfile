@@ -39,7 +39,7 @@ RUN apk add --no-cache wget tar \
     && tar -C /usr/local/bin -xzvf dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
     && rm dockerize-alpine-linux-amd64-v0.6.1.tar.gz
 
-COPY --from=builder /ng-app/dist/projectobase /usr/share/nginx/html/projectobase
+COPY --from=builder /ng-app/dist/projectobase/browser /usr/share/nginx/html/projectobase
 
 RUN chmod -R 777 /var/log/nginx /var/cache/nginx /var/run \
     && chgrp -R 0 /etc/nginx \
