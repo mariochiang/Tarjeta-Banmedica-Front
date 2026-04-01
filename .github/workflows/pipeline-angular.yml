@@ -64,7 +64,7 @@ jobs:
           azure_ecr_password: ${{ secrets.AZURE_ECR_PASSWORD }}
           azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
-          build_type: "node"
+          build_type: "front"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
@@ -106,7 +106,7 @@ jobs:
           namespace: 'transversales'
 #          node-selector: 'comn-app'
           path-values: 'helm/values.yml'
-          helm-tmpl: 'ebm-tmpl-node-front-back'
+          helm-tmpl: 'ebm-tmpl-node-front'
           registry-name: ${{ vars.REGISTRY_NAME }}
 
           # Variables y secretos necesarios para autenticación con OCI y Kubernetes.
