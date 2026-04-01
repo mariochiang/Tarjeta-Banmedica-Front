@@ -85,12 +85,12 @@ jobs:
           dry_run: false
           environment: ${{ github.ref_name }}
 
-          liveness-path: /health
+          liveness-path: /projectobase/health
           liveness-initialDelay: '15'
           liveness-periodoSeconds: '45'
           liveness-timeoutSeconds: '20'
 
-          readiness-path: /health
+          readiness-path: /projectobase/health
           readiness-initialDelay: 60
           readiness-periodoSeconds: 300
           readiness-timeoutSeconds: 5
