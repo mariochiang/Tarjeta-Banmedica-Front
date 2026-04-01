@@ -3,7 +3,7 @@
 # la creación y envío de la imagen Docker a Azure, la generación de manifiestos para Kubernetes,
 # y finalmente el despliegue en Kubernetes usando ArgoCD.
 
-name: Angular Workflow
+name: Node/NestJS Workflow
 run-name: Angular ${{ github.ref_name }} by ${{ github.actor }}
 
 # El workflow se activará en los siguientes eventos:
@@ -64,7 +64,7 @@ jobs:
           azure_ecr_password: ${{ secrets.AZURE_ECR_PASSWORD }}
           azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
-          build_type: "front"
+          build_type: "node"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
@@ -106,7 +106,7 @@ jobs:
           namespace: 'transversales'
 #          node-selector: 'comn-app'
           path-values: 'helm/values.yml'
-          helm-tmpl: 'ebm-tmpl-node-front'
+          helm-tmpl: 'ebm-tmpl-node-front-back'
           registry-name: ${{ vars.REGISTRY_NAME }}
 
           # Variables y secretos necesarios para autenticación con OCI y Kubernetes.
@@ -124,7 +124,7 @@ jobs:
           ingress-enabled: true
           ingress-tls: true
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
-          service-port: '8080'
+          service-port: '3000'
 
           # Configuración HPA
           hpa-max-replicas: ${{ vars.HPA_MAX_REPLICAS }}

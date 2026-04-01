@@ -34,7 +34,8 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              "src/health"
             ],
             "styles": [
               "src/styles.scss"
