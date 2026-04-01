@@ -124,7 +124,7 @@ jobs:
           ingress-enabled: true
           ingress-tls: true
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
-          service-port: '3000'
+          service-port: '8080'
 
           # Configuración HPA
           hpa-max-replicas: ${{ vars.HPA_MAX_REPLICAS }}
