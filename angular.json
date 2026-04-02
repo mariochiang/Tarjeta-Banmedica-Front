@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "projectobase": {
+    "consentimiento-front": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -25,7 +25,7 @@
               "rut-helpers"
             ],
             "outputPath": {
-              "base": "dist/projectobase"
+              "base": "dist/consentimiento-front"
             },
             "index": "src/index.html",
             "polyfills": [
@@ -55,7 +55,7 @@
                   "with": "src/environments/environment.prod.vidatres.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -80,7 +80,7 @@
                   "with": "src/environments/environment.prod.banmedica.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -105,7 +105,7 @@
                   "with": "src/environments/environment.qa.vida-tres.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -130,7 +130,7 @@
                   "with": "src/environments/environment.qa.banmedica.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -155,13 +155,13 @@
                   "with": "src/environments/environment.dev.vida-tres.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
               "namedChunks": false,
               "extractLicenses": true,
-              "deployUrl": "/projectobase/",
+              "deployUrl": "/consentimiento-front/",
               "budgets": [
                 {
                   "type": "initial",
@@ -181,7 +181,7 @@
                   "with": "src/environments/environment.preprod.banmedica.ts"
                 }
               ],
-              "baseHref": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
               "optimization": false,
               "sourceMap": true,
               "budgets": [
@@ -209,8 +209,8 @@
               "sourceMap": false,
               "namedChunks": false,
               "extractLicenses": true,
-              "baseHref": "/projectobase/",
-              "deployUrl": "/projectobase/",
+              "baseHref": "/consentimiento-front/",
+              "deployUrl": "/consentimiento-front/",
               "budgets": [
                 {
                   "type": "initial",
@@ -229,39 +229,39 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "buildTarget": "projectobase:build"
+            "buildTarget": "consentimiento-front:build"
           },
           "configurations": {
             "production": {
-              "buildTarget": "projectobase:build:production"
+              "buildTarget": "consentimiento-front:build:production"
             },
             "prod-vida-tres": {
-              "buildTarget": "projectobase:build:prod-vida-tres"
+              "buildTarget": "consentimiento-front:build:prod-vida-tres"
             },
             "prod-banmedica": {
-              "buildTarget": "projectobase:build:prod-banmedica"
+              "buildTarget": "consentimiento-front:build:prod-banmedica"
             },
             "qa-vida-tres": {
-              "buildTarget": "projectobase:build:qa-vida-tres"
+              "buildTarget": "consentimiento-front:build:qa-vida-tres"
             },
             "qa-banmedica": {
-              "buildTarget": "projectobase:build:qa-banmedica"
+              "buildTarget": "consentimiento-front:build:qa-banmedica"
             },
             "dev-vida-tres": {
-              "buildTarget": "projectobase:build:dev-vida-tres"
+              "buildTarget": "consentimiento-front:build:dev-vida-tres"
             },
             "dev-banmedica": {
-              "buildTarget": "projectobase:build:dev-banmedica",
+              "buildTarget": "consentimiento-front:build:dev-banmedica",
             },
             "preprod-banmedica": {
-              "buildTarget": "projectobase:build:preprod-banmedica"
+              "buildTarget": "consentimiento-front:build:preprod-banmedica"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "projectobase:build"
+            "buildTarget": "consentimiento-front:build"
           }
         },
         "test": {
@@ -285,11 +285,11 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "projectobase:serve"
+            "devServerTarget": "consentimiento-front:serve"
           },
           "configurations": {
             "production": {
-              "devServerTarget": "projectobase:serve:production"
+              "devServerTarget": "consentimiento-front:serve:production"
             }
           }
         }

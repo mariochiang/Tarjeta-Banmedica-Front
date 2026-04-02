@@ -32,14 +32,14 @@ COPY nginx/nginx.conf.tmpl /etc/nginx/conf.d/nginx.conf.tmpl
 RUN set -x \
     && rm -rf /usr/share/nginx/html/* \
     && chmod go+w /etc/nginx/conf.d/default.conf \
-    && mkdir -p /usr/share/nginx/html/projectobase
+    && mkdir -p /usr/share/nginx/html/consentimiento-front
 
 RUN apk add --no-cache wget tar \
     && wget https://github.com/jwilder/dockerize/releases/download/v0.6.1/dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
     && tar -C /usr/local/bin -xzvf dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
     && rm dockerize-alpine-linux-amd64-v0.6.1.tar.gz
 
-COPY --from=builder /ng-app/dist/projectobase/browser /usr/share/nginx/html/projectobase
+COPY --from=builder /ng-app/dist/consentimiento-front/browser /usr/share/nginx/html/consentimiento-front
 
 RUN chmod -R 777 /var/log/nginx /var/cache/nginx /var/run \
     && chgrp -R 0 /etc/nginx \

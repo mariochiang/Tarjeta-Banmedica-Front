@@ -85,12 +85,12 @@ jobs:
           dry_run: false
           environment: ${{ github.ref_name }}
 
-          liveness-path: /index.html
+          liveness-path: /consentimiento-front/
           liveness-initialDelay: '15'
           liveness-periodoSeconds: '45'
           liveness-timeoutSeconds: '20'
 
-          readiness-path: /index.html
+          readiness-path: /consentimiento-front/
           readiness-initialDelay: 60
           readiness-periodoSeconds: 300
           readiness-timeoutSeconds: 5

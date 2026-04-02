@@ -12,7 +12,7 @@ export const environment = {
  apiTimeout: 20000,
   cleanupTimeout: 25000,
   enableLogging: true,
-  enableMockData: false,
+  enableMockData: true,
   mandateTimeout: 15000,
   pdfViewerParams: '#toolbar=1&navpanes=0&scrollbar=1',
   pdfDefaultMimeType: 'application/pdf',
