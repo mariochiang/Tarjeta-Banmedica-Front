@@ -75,11 +75,11 @@
     transition: color $transition-fast;
 
     &:hover {
-      color: $primary-color-dark;
+      filter: brightness(0.9);
     }
 
     &:active {
-      color: $primary-color-darker;
+      opacity: 0.85;
     }
   }
 
@@ -92,14 +92,13 @@
     margin-left: auto;
 
     .btn-primary {
-      background-color: #d32f2f;
-      color: #ffffff;
-      border: 1px solid #d32f2f;
+      background-color: $primary-color;
+      color: var(--bs-btn-color, #{$white});
+      border: 1px solid $primary-color;
       border-radius: $border-radius-full;
 
       &:hover:not(:disabled):not(.disabled) {
-        background-color: #b71c1c;
-        border-color: #b71c1c;
+        filter: brightness(0.92);
       }
     }
   }

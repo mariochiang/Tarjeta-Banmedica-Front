@@ -19,7 +19,7 @@
   }
 
   &__hero {
-    background: #f5f5f5;
+    background: $gray-light;
     padding: $spacing-xl $spacing-md $spacing-xl;
     margin-bottom: $spacing-lg;
   }
@@ -44,7 +44,7 @@
   }
 
   &__help-link {
-    color: #1976d2;
+    color: var(--bs-link-color, inherit);
     text-decoration: underline;
     font-size: $font-size-md;
     display: inline-flex;
@@ -72,8 +72,7 @@
     border-color: $primary-color;
 
     &:hover:not(:disabled) {
-      background-color: $primary-color-dark;
-      border-color: $primary-color-dark;
+      filter: brightness(0.92);
     }
   }
 
@@ -123,9 +122,9 @@
     font-weight: $font-weight-medium;
 
     &--success {
-      background: #e8f5e9;
-      color: #1b5e20;
-      border: 1px solid #a5d6a7;
+      background: var(--bs-success-bg-subtle, #e8f5e9);
+      color: var(--bs-success-text-emphasis, #1b5e20);
+      border: 1px solid var(--bs-success-border-subtle, #a5d6a7);
     }
   }
 
@@ -260,7 +259,7 @@
     height: 28px;
     border-radius: $border-radius-circle;
     background: $primary-color;
-    color: $white;
+    color: var(--bs-btn-color, #{$white});
     display: inline-flex;
     align-items: center;
     justify-content: center;
