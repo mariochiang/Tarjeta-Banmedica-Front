@@ -234,7 +234,7 @@ jobs:
     steps:
       # Acción personalizada para desplegar en Kubernetes usando ArgoCD.
       - name: Deploy to Kubernetes on Azure
-        uses: banmedilabs/action-argocd-deploy@v1.0.2
+        uses: banmedilabs/action-argocd-deploy@v1.0.1
         with:
           # Define el entorno según la rama (desarrollo, staging o producción).
           environment: ${{ github.ref_name }}
@@ -258,7 +258,7 @@ jobs:
     steps:
       # Acción personalizada para desplegar en Kubernetes usando ArgoCD.
       - name: Deploy to Kubernetes on Azure
-        uses: banmedilabs/action-argocd-deploy@v1.0.2
+        uses: banmedilabs/action-argocd-deploy@v1.0.1
         with:
           # Define el entorno según la rama (desarrollo, staging o producción).
           environment: ${{ github.ref_name }}
