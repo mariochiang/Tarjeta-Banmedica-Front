@@ -46,7 +46,7 @@ jobs:
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
 
   # Segundo trabajo: Empujar la imagen Docker a Azure
-  push-azure:
+  push-azure-banmedica:
     # Este trabajo depende del trabajo "build-srv" para ejecutarse.
     needs: build-srv
     environment: ${{ github.ref_name }}
@@ -65,15 +65,43 @@ jobs:
           azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
           build_type: "front"
+          npm_build: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
-          build_env: ${{ vars.BUILD_ENV }}
+          build_env: ${{ vars.BUILD_ENV_BANMEDICA }}
+          gh_pt: ${{ secrets.GH_PT }} # Token de GitHub para autenticación.
+
+  push-azure-vidatres:
+    # Este trabajo depende del trabajo "build-srv" para ejecutarse.
+    needs: build-srv
+    environment: ${{ github.ref_name }}
+    runs-on: self-al2023-base-org
+    name: push-image/aks
+    permissions:
+      id-token: write
+      contents: read
+      packages: read
+    steps:
+      # Acción personalizada para construir y enviar la imagen Docker a Azure.
+      - uses: banmedilabs/action-azure-push-img@v1.2.7
+        with:
+          azure_ecr: ${{ secrets.AZURE_ECR }}
+          azure_ecr_password: ${{ secrets.AZURE_ECR_PASSWORD }}
+          azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
+          azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
+          build_type: "front"
+          npm_build: "true"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-repository-owner: 'banmedica-org'
+          jfrog_token: ${{ secrets.JFROG_TOKEN }}
+          build_env: ${{ vars.BUILD_ENV_VIDATRES }}
+          gh_pt: ${{ secrets.GH_PT }} # Token de GitHub para autenticación.
 
   # Tercer trabajo: Generar manifiestos de Kubernetes
-  manifests:
+  manifests-banmedica:
     # Este trabajo depende del trabajo "push-azure".
-    needs: push-azure
+    needs: [push-azure-banmedica, push-azure-vidatres]
     environment: ${{ github.ref_name }}
     runs-on: ubuntu-latest
     name: k8s/manifests
@@ -115,11 +143,75 @@ jobs:
           gh_pt: ${{ secrets.GH_PT }}
           azure_ecr: ${{ secrets.AZURE_ECR }}
           image_pull_secrets: 'azureregistryisapre'
-          build_env: ${{ vars.BUILD_ENV }}
+          build_env: ${{ vars.BUILD_ENV_BANMEDICA }}
+          suffix: '-banmedica'
 
           # Configuración del Ingress para el tráfico HTTP.
           ingress-class-name: 'nginx-internal'
-          ingress-host: ${{ vars.INGRESS_HOST }}
+          ingress-host: ${{ vars.INGRESS_HOST_BANMEDICA }}
+          ingress-path: '["/"]'
+          ingress-enabled: true
+          ingress-tls: true
+          ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
+          service-port: '8080'
+
+          # Configuración HPA
+          hpa-max-replicas: ${{ vars.HPA_MAX_REPLICAS }}
+          hpa-min-replicas: ${{ vars.HPA_MIN_REPLICAS }}
+          hpa-memory-averageUtilization: ${{ vars.HPA_MEMORY_AVERAGE_UTILIZATION }}
+          hpa-cpu-averageUtilization: ${{ vars.HPA_CPU_AVERAGE_UTILIZATION }}
+          hpa-enabled: ${{ vars.HPA_ENABLED }}
+
+  manifests-vidatres:
+    # Este trabajo depende del trabajo "push-azure".
+    needs: [push-azure-banmedica, push-azure-vidatres]
+    environment: ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    name: k8s/manifests
+    steps:
+      # Acción personalizada para generar y revisar manifiestos YAML para Kubernetes.
+      - name: Deploy to Kubernetes on OCI
+        uses: banmedilabs/action-helm-manifest@v1.3.6
+        with:
+          dry_run: false
+          environment: ${{ github.ref_name }}
+
+          liveness-path: /consentimiento-front/
+          liveness-initialDelay: '15'
+          liveness-periodoSeconds: '45'
+          liveness-timeoutSeconds: '20'
+
+          readiness-path: /consentimiento-front/
+          readiness-initialDelay: 60
+          readiness-periodoSeconds: 300
+          readiness-timeoutSeconds: 5
+          readiness-failureThreshold: 3
+
+          # Configuración de recursos para los contenedores.
+          cpu-base: '150m'
+          memory-base: '128Mi'
+          cpu-limit: '250m'
+          memory-limit: '256Mi'
+
+          # Configuración de plataforma Kubernetes.
+          namespace: 'transversales'
+#          node-selector: 'comn-app'
+          path-values: 'helm/values.yml'
+          helm-tmpl: 'ebm-tmpl-node-front'
+          registry-name: ${{ vars.REGISTRY_NAME }}
+
+          # Variables y secretos necesarios para autenticación con OCI y Kubernetes.
+          k8s_secrets: ${{ toJSON(secrets) }}
+          k8s_configmap: ${{ toJSON(vars) }}
+          gh_pt: ${{ secrets.GH_PT }}
+          azure_ecr: ${{ secrets.AZURE_ECR }}
+          image_pull_secrets: 'azureregistryisapre'
+          build_env: ${{ vars.BUILD_ENV_VIDATRES }}
+          suffix: '-vidatres'
+
+          # Configuración del Ingress para el tráfico HTTP.
+          ingress-class-name: 'nginx-internal'
+          ingress-host: ${{ vars.INGRESS_HOST_VIDATRES  }}
           ingress-path: '["/"]'
           ingress-enabled: true
           ingress-tls: true
@@ -134,15 +226,15 @@ jobs:
           hpa-enabled: ${{ vars.HPA_ENABLED }}
 
   # Cuarto trabajo: Despliegue con ArgoCD en Kubernetes
-  update-repo-config:
+  update-repo-config-banmedica:
     # Este trabajo depende del trabajo "manifests".
-    needs: manifests
+    needs: [manifests-banmedica, manifests-vidatres]
     environment: ${{ github.ref_name }}
     runs-on: ubuntu-latest
     steps:
       # Acción personalizada para desplegar en Kubernetes usando ArgoCD.
       - name: Deploy to Kubernetes on Azure
-        uses: banmedilabs/action-argocd-deploy@v1.0.2
+        uses: banmedilabs/action-argocd-deploy@v1.0.1
         with:
           # Define el entorno según la rama (desarrollo, staging o producción).
           environment: ${{ github.ref_name }}
@@ -156,3 +248,28 @@ jobs:
           config_ssh_private_key: ${{ secrets.CONFIG_SSH_PRIVATE_KEY }}
           # Token de GitHub para autenticación.
           gh_pat: ${{ secrets.GH_PT }}
+          suffix: '-banmedica' #Environemnt suffix
+
+  update-repo-config-vidatres:
+    # Este trabajo depende del trabajo "manifests".
+    needs: [manifests-banmedica, manifests-vidatres]
+    environment: ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    steps:
+      # Acción personalizada para desplegar en Kubernetes usando ArgoCD.
+      - name: Deploy to Kubernetes on Azure
+        uses: banmedilabs/action-argocd-deploy@v1.0.1
+        with:
+          # Define el entorno según la rama (desarrollo, staging o producción).
+          environment: ${{ github.ref_name }}
+          # Espacio de nombres donde se desplegará la aplicación.
+          app_namespace: 'transversales'
+          # Creates the YAML manifest for review, without performing the actual deployment in Kubernetes
+          organization_name: 'banmedica-org'
+          # Nombre del repositorio actual.
+          repo_name: ${{ github.repository }}
+          # Clave SSH privada para acceder al repositorio.
+          config_ssh_private_key: ${{ secrets.CONFIG_SSH_PRIVATE_KEY }}
+          # Token de GitHub para autenticación.
+          gh_pat: ${{ secrets.GH_PT }}
+          suffix: '-vidatres' #Environemnt suffix
