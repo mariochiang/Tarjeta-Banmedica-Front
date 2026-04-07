@@ -21,11 +21,17 @@ import { SharedModule } from './shared/shared.module';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { RouterModule } from '@angular/router';
 import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
+import { EmbeddedService } from './core-consent/services/embedded.service';
 
 registerLocaleData(localeCl);
 
-export function initializeApp(sopAppInitService: SopAppInitService) {
-  return (): Promise<any> => {
+export function initializeApp(sopAppInitService: SopAppInitService,embeddedService:EmbeddedService) {
+  return async (): Promise<any> => {
+    const queryParams = new URLSearchParams(window.location.search);
+        const paramValue = queryParams.get('movile'); 
+        if(paramValue ==='true'){
+          await embeddedService.setApp()
+        }
     return sopAppInitService.Init();
   };
 }
@@ -57,12 +63,12 @@ export function initializeApp(sopAppInitService: SopAppInitService) {
             provide: LOCALE_ID,
             useValue: 'es-CL'
         },
-/*        {
+     {
             provide: APP_INITIALIZER,
             useFactory: initializeApp,
             deps: [SopAppInitService],
             multi: true
-        },*/
+        },
         provideHttpClient(withInterceptorsFromDi())
     ]
 })
