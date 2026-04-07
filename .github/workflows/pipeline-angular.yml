@@ -65,6 +65,7 @@ jobs:
           azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
           build_type: "front"
+          npm_build: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
@@ -90,6 +91,7 @@ jobs:
           azure_ecr_user: ${{ secrets.AZURE_ECR_USER }}
           azure_acr_name: ${{ secrets.AZURE_ACR_NAME }}
           build_type: "front"
+          npm_build: "true"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-repository-owner: 'banmedica-org'
           jfrog_token: ${{ secrets.JFROG_TOKEN }}
