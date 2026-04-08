@@ -4,11 +4,17 @@ import { DigitalBenefitsRoutingModule } from './digital-benefits-routing.module'
 import { DigitalBenefitsLandingComponent } from './pages/digital-benefits-landing/digital-benefits-landing.component';
 import { ConsentComponentsModule } from '../consent/consent-components.module';
 import { ConsentSharedModule } from '../consent/consent-shared.module';
+import { FrequentQuestionsComponent } from './components/frequent-questions.component';
 
-// ASA 23-03-2026
-// Feature lazy: landing + modal mandato exportado desde ConsentComponentsModule + toast.
+
 @NgModule({
   declarations: [DigitalBenefitsLandingComponent],
-  imports: [CommonModule, ConsentSharedModule, ConsentComponentsModule, DigitalBenefitsRoutingModule]
+  imports: [
+    CommonModule,
+    ConsentSharedModule,
+    ConsentComponentsModule,
+    DigitalBenefitsRoutingModule,
+    FrequentQuestionsComponent
+  ]
 })
 export class DigitalBenefitsModule {}
