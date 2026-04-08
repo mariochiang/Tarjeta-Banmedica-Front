@@ -16,12 +16,12 @@ import {
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TokenInterceptor } from './core/auth/interceptors/token.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { RouterModule } from '@angular/router';
 import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
 import { EmbeddedService } from './core-consent/services/embedded.service';
+import { InterceptorService } from './core-consent/services/interceptor.service';
 
 registerLocaleData(localeCl);
 
@@ -56,7 +56,7 @@ export function initializeApp(sopAppInitService: SopAppInitService,embeddedServi
         SopAppInitService,
         {
             provide: HTTP_INTERCEPTORS,
-            useClass: TokenInterceptor,
+            useClass: InterceptorService,
             multi: true
         },
         {

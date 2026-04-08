@@ -88,14 +88,7 @@
     </div>
   </section>
 
-  <app-mandate-modal
-    [consent]="consent"
-    [isOpen]="isModalOpen"
-    [isLoading]="modalOperationLoading"
-    (close)="onModalClose()"
-    (authorize)="onModalAuthorize($event)"
-    (revoke)="onModalClose()">
-  </app-mandate-modal>
+
 
   <app-toast></app-toast>
 </div>

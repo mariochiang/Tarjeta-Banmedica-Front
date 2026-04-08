@@ -1,15 +1,12 @@
 import { NgModule } from '@angular/core';
 import { DynamicTextComponent } from './components/dynamic-text/dynamic-text.component';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { SecureDomPipe } from './pipes/secure-dom.pipe';
-import { MxdevComponent } from './components/mxdev/mxdev.component';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
 import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
-    SecureDomPipe
   ],
   imports: [
     CommonModule,
@@ -17,7 +14,6 @@ import { RouterModule } from '@angular/router';
     ReactiveFormsModule,
     FormsModule,
     DynamicTextComponent,
-    MxdevComponent,
     JsonPipe,
     RouterModule
   ],
@@ -26,7 +22,6 @@ import { RouterModule } from '@angular/router';
     IsapreDigitalModule,
     ReactiveFormsModule,
     FormsModule,
-    MxdevComponent,
     RouterModule
   ]
 })

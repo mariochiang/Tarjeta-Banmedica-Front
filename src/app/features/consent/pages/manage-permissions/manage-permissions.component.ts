@@ -6,6 +6,7 @@ import { Consent, ConsentRegistryStatus } from '../../domain/consent.model';
 import { extractErrorMessage } from '../../../../shared/utils/error-handler.util';
 import { ErrorNotificationService } from '../../../../core-consent/services/error-notification.service';
 import { environment } from '../../../../../environments/environment';
+import { MandateService } from 'src/app/core-consent/services/mandate.service';
 
 export enum ListLoadingState {
   IDLE = 'IDLE',
@@ -36,6 +37,7 @@ export class ManagePermissionsComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
   private errorNotificationService = inject(ErrorNotificationService);
+  private mandateService = inject(MandateService);
 
   ngOnInit(): void {
     this.loadConsents();
@@ -60,8 +62,11 @@ export class ManagePermissionsComponent implements OnInit {
 
   onAuthorize(consent: Consent): void {
     this.selectedConsent = consent;
-    this.isModalOpen = true;
+    this.mandateService.openModalMandato(consent);
     this.updateState();
+  }
+  private openMandatoModal(){
+    
   }
 
   onRevoke(consent: Consent): void {

@@ -2,8 +2,11 @@ import { Injectable, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Observable, throwError, timeout } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
-import { ConsentFacade } from '../data/consent.facade';
-import { environment } from '../../../../environments/environment';
+import { ConsentFacade } from '../../features/consent/data/consent.facade';
+import { environment } from '../../../environments/environment';
+import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
+import { MandateModalComponent } from 'src/app/features/consent/components/mandate-modal/mandate-modal.component';
+import { Consent } from 'src/app/features/consent/domain/consent.model';
 
 export interface MandateLoadResult {
   pdfUrl: SafeResourceUrl | null;
@@ -33,7 +36,7 @@ export const MANDATE_ERROR_MESSAGES = {
 export class MandateService {
   private consentFacade = inject(ConsentFacade);
   private sanitizer = inject(DomSanitizer);
-
+  private bsModalService = inject(BsModalService);
   // ASA 27-02-2026 - Carga mandato con timeout y sanitización segura
   loadMandate(token: string): Observable<MandateLoadResult> {
     if (!token || token.trim() === '') {
@@ -123,5 +126,18 @@ export class MandateService {
     }
     const urlString = url.toString();
     return this.sanitizer.sanitize(4, urlString) || urlString;
+  }
+
+  openModalMandato (consent:Consent){
+     const modalConfig2:ModalOptions<MandateModalComponent> = {
+                           class: 'modal-dialog-centered modal-md modal-pandora-open',
+                           backdrop: true,
+                           ignoreBackdropClick: true,
+                           keyboard: true,
+                           initialState:{
+                             consent,
+                           }
+                         };
+    const modal = this.bsModalService.show(MandateModalComponent, modalConfig2);
   }
 }

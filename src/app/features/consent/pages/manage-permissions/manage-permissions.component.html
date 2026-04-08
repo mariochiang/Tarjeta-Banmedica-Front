@@ -48,7 +48,6 @@
     <app-mandate-modal
       *ngIf="selectedConsent"
       [consent]="selectedConsent"
-      [isOpen]="isModalOpen"
       [isLoading]="(isLoading && isModalOpen) || (selectedConsent && isConsentInFlight(selectedConsent))"
       (close)="onModalClose()"
       (authorize)="onModalAuthorize($event)"

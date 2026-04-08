@@ -1,3 +1,9 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+
+@import "bootstrap/scss/bootstrap";
 @import "@ng-select/ng-select/themes/default.theme.css";
+
 // Tema de marca: Bootstrap Banmédica (theme.scss → theme-banmedica.scss → styles-banmedica.css)
 @import './theme.scss';
