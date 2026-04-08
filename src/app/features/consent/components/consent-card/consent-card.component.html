@@ -1,7 +1,11 @@
+
+@let consent = consentSignal();
 <div class="consent-card">
   <div class="consent-card__header">
-    <div class="consent-card__icon">
-      <svg *ngIf="consent.type === ConsentType.DIGITAL_BENEFITS_CARD" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="w-100">
+    <div class="row  align-items-center">
+      <div class="col-12 col-lg-6 col-xl-7">
+        <svg  width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- Smartphone vertical -->
         <rect x="8" y="4" width="16" height="28" rx="2.5" stroke="#D32F2F" stroke-width="2" fill="none"/>
         <!-- Línea superior del smartphone (speaker/camera) -->
@@ -13,77 +17,83 @@
         <!-- Línea horizontal en la tarjeta (chip/magnetic stripe) -->
         <line x1="14" y1="18" x2="28" y2="18" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <svg *ngIf="consent.type === ConsentType.EASY_REIMBURSEMENT" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z" fill="currentColor"/>
-      </svg>
-      <svg *ngIf="consent.type === ConsentType.ELECTRONIC_PRESCRIPTION_GES" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="currentColor"/>
-        <path d="M10 12h4v2h-4v-2z" fill="currentColor"/>
-      </svg>
-    </div>
-    <div class="consent-card__header-content">
-      <h3 class="consent-card__title">{{ consent.title }}</h3>
-      <div class="consent-card__actions">
-        <div class="consent-card__status">
-          <span class="status-indicator" [ngClass]="getStatusClass()">
-            <span class="status-icon-circle" *ngIf="consent.status === ConsentStatus.AUTHORIZED">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="9" cy="9" r="9" fill="#4caf50"/>
-                <path d="M6 9L8 11L12 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+          <span class="fs-6 fs-md-5 font-weight-bold">{{ consent.nombre}}</span>
+      </div>
+      
+        <div class="col-12 col-lg-3 col-xl-2 my-2 my-md-0 d-flex align-items-center">
+          <span class="status-indicator text-center" [ngClass]="{'status-authorized':consent.estado==='AUTORIZADO' ,'status-not-authorized':consent.estado==='SIN_AUTORIZACION'}">
+            
+            <!-------
             <span class="status-icon-circle" *ngIf="consent.status === ConsentStatus.NOT_AUTHORIZED">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="8" cy="8" r="8" fill="#9e9e9e"/>
                 <path d="M5 11L11 5" stroke="white" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="status-icon-circle" *ngIf="consent.status === ConsentStatus.REVOKED">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="8" fill="#9e9e9e"/>
-                <path d="M5 5L11 11M11 5L5 11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            ------->
+            @if(consent.estado ==='AUTORIZADO'){
+              <span class="status-icon-circle" >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="9" r="9" fill="#4caf50"/>
+                <path d="M6 9L8 11L12 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            {{ getStatusText() }}
+            <span class="text-body font-weight-bold fs-md-6">
+              Autorizado
+            </span>
+            }
+            @else if(consent.estado ==='SIN_AUTORIZACION'){
+              <span class="status-icon-circle">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="8" fill="#9e9e9e"/>
+                <path d="M5 11L11 5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+
+            </span>
+             <span class="text-body font-weight-bold fs-md-6">
+              Sin autorización
+             </span>
+              
+            }
           </span>
         </div>
-
-        <button 
-          *ngIf="canAuthorize && (consent.status === ConsentStatus.NOT_AUTHORIZED || consent.status === ConsentStatus.REVOKED)"
+        <div class="col-12 d-block d-md-none mt-1 mb-3">
+          {{ consent.descripcion }}
+        </div>
+        @let isSubmiting= isSubmitingSignal();
+        <div class="col-12 col-md-3">
+           <button 
+          *ngIf="consent.estado ==='SIN_AUTORIZACION'"
           type="button"
-          class="btn btn-primary"
-          [class.btn-loading]="disabled"
-          [class.disabled]="disabled || !canAuthorize"
-          [disabled]="disabled || !canAuthorize"
-          [attr.aria-label]="disabled ? 'Procesando autorización...' : 'Autorizar consentimiento'"
+          class="btn btn-sm btn-primary w-100"
+          [disabled]="isSubmiting"
           (click)="onAuthorize()">
-          <div *ngIf="disabled" role="status" class="spinner-border text-primary">
+          <div *ngIf="isSubmiting" role="status" class="spinner-border text-primary">
             <span class="sr-only">Loading...</span>
           </div>
-          <span *ngIf="!disabled">AUTORIZAR</span>
+          <span *ngIf="!isSubmiting">AUTORIZAR</span>
         </button>
         
         <button 
-          *ngIf="canRevoke && consent.status === ConsentStatus.AUTHORIZED"
+          *ngIf="consent.estado === 'AUTORIZADO'"
           type="button"
-          class="btn btn-primary"
-          [class.btn-loading]="disabled"
-          [class.disabled]="disabled || !canRevoke"
-          [disabled]="disabled || !canRevoke"
-          [attr.aria-label]="disabled ? 'Procesando revocación...' : 'Revocar autorización'"
+          class="btn btn-sm  btn-primary w-100"
+          [disabled]="isSubmiting"
           (click)="onRevoke()">
-          <div *ngIf="disabled" role="status" class="spinner-border text-primary">
+          <div *ngIf="isSubmiting" role="status" class="spinner-border text-primary">
             <span class="sr-only">Loading...</span>
           </div>
-          <span *ngIf="!disabled">ANULAR AUTORIZACIÓN</span>
+          <span *ngIf="!isSubmiting">ANULAR AUTORIZACIÓN</span>
         </button>
-      </div>
+        </div>
+       
+    </div>
     </div>
   </div>
 
-  <div class="consent-card__body">
+  <div class="d-none d-md-block consent-card__body">
     <div class="consent-card__description-box">
-      <p class="consent-card__description">{{ consent.description }}</p>
+      <p class="consent-card__description">{{ consent.descripcion }}</p>
     </div>
   </div>
 </div>

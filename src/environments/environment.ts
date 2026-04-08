@@ -4,7 +4,7 @@ export const environment = {
   API: 'http://dev-afiliados-banmedica.apps.ocpdev.banmedica.cl/api',
   FRAMEWORK: 'http://dev-afiliados-banmedica.apps.ocpdev.banmedica.cl/trx/api',
   AVATAR: 'http://dev-misdatosmw.apps.ocpdev.banmedica.cl/api',
-  API_V1: 'v1',
+  API_V1: '/v1',
   ISAPRE: 'B',
   // Consent BFF - Reemplazar con URL real cuando esté disponible
   apiUrl: 'http://localhost:3000',

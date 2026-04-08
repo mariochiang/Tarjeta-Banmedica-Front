@@ -1,6 +1,6 @@
 <div class="modal-container" #modalContainer>
     <div class="modal-header">
-      <h2 class="modal-title" [id]="'modal-title-' + consent.token">Autorización de {{ consent.title }}</h2>
+      <h2 class="modal-title" [id]="'modal-title-' + consent.token">Autorización de {{ consent.nombre | titlecase}}</h2>
       <div class="modal-actions">
         <button 
           type="button"
@@ -40,15 +40,17 @@
       </div>
 
       <!-- ASA 27-02-2026 - Checkbox solo visible cuando NO está autorizado (para autorizar) -->
-      <div class="mandate-acceptance">
+      <div class="mandate-acceptance" *ngIf="!canShowRevokeButton()">
         <div class="custom-control custom-checkbox">
           <input 
             type="checkbox" 
             class="custom-control-input" 
-            [formControl]="formcontrol"
-            id="acceptCheckbox">
+            id="acceptCheckbox"
+            [checked]="acceptedSignal()"
+            (change)="checkboxUpdate()"
+            [disabled]="isLoading">
           <label class="custom-control-label" for="acceptCheckbox">
-            Acepto la autorización de {{ consent.title }}.
+            Acepto la autorización de {{ consent.nombre | titlecase }}.
           </label>
         </div>
       </div>
@@ -67,7 +69,7 @@
       <button 
         *ngIf="canShowRevokeButton()"
         type="button"
-        class="btn btn-outline-danger"
+        class="btn btn-outline-primary"
         [class.btn-loading]="isLoading"
         [class.disabled]="isLoading"
         [disabled]="isLoading"
@@ -79,14 +81,11 @@
       </button>
       
       <!-- ASA 27-02-2026 - Botón "AUTORIZAR" solo visible cuando NO está autorizado -->
-       {{formcontrol.value | json}}
       <button 
         *ngIf="!canShowRevokeButton()"
         type="button"
         class="btn btn-primary"
-        [class.btn-loading]="isLoading"
-        [class.disabled]="!formcontrol.value || isLoading"
-        [disabled]="!formcontrol.value || isLoading"
+        [disabled]="!acceptedSignal() || isLoading"
         (click)="onAuthorize()">
         <div *ngIf="isLoading" role="status" class="spinner-border text-primary">
           <span class="sr-only">Loading...</span>

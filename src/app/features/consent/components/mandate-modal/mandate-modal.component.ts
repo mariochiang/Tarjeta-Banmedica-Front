@@ -1,12 +1,11 @@
 import { Component, Input, Output, model,EventEmitter, OnChanges, SimpleChanges, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ElementRef, ViewChild, AfterViewInit, OnInit, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Consent, ConsentRegistryStatus, ConsentCatalogStatus } from '../../domain/consent.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DestroyRef } from '@angular/core';
 import { timer, fromEvent, Subscription } from 'rxjs';
 import { MandateService, MANDATE_ERROR_MESSAGES } from '../../../../core-consent/services/mandate.service';
-import { logger } from '../../../../core-consent/utils/logger.util';
 import { FormControl } from '@angular/forms';
+import { PermisoDto } from '../../domain/dto/permiso.dto';
 
 @Component({
   selector: 'app-mandate-modal',
@@ -15,13 +14,11 @@ import { FormControl } from '@angular/forms';
   styleUrls: ['./mandate-modal.component.scss'],
 })
 export class MandateModalComponent implements  OnInit, OnDestroy {
-  @Input() consent!: Consent;
+  @Input() consent!: PermisoDto;
   @Input() isLoading = false;
-  @Output() close = new EventEmitter<void>();
-  @Output() authorize = new EventEmitter<Consent>();
-  @Output() revoke = new EventEmitter<Consent>();
+  @Output() close = new EventEmitter<{autoriza:boolean,consent:PermisoDto}>();
   @ViewChild('modalContainer', { static: false }) modalContainer?: ElementRef<HTMLElement>;
-  formcontrol= new FormControl(false);
+  formcontrol= new FormControl();
   acceptedSignal = signal(false);
   pdfUrl: SafeResourceUrl | null = null;
   isLoadingMandate  =false;
@@ -122,31 +119,16 @@ export class MandateModalComponent implements  OnInit, OnDestroy {
 
   onAuthorize(): void {
     if (this.acceptedSignal()) {
-      this.authorize.emit(this.consent);
+      this.close.emit({autoriza:true,consent:this.consent});
     }
   }
 
   onRevoke(): void {
-    this.revoke.emit(this.consent);
+    this.close.emit({autoriza:false,consent:this.consent});
   }
 
   canShowRevokeButton(): boolean {
-    if (!this.consent) {
-      return false;
-    }
-    
-    const isAuthorized = this.consent.estado_registro === ConsentRegistryStatus.AUTORIZADO;
-    
-    if (!isAuthorized) {
-      return false;
-    }
-    
-    const estadoCons = this.consent.estado_cons;
-    const isVigente = !estadoCons || 
-                      estadoCons === ConsentCatalogStatus.ACTIVO ||
-                      (estadoCons === ConsentCatalogStatus.DESACTIVO && isAuthorized);
-    
-    return isAuthorized && isVigente;
+    return this.consent.estado ==='AUTORIZADO'
   }
 
   onBackdropClick(event: Event): void {

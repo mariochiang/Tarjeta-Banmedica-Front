@@ -1,59 +1,31 @@
-<div class="manage-permissions">
-  <div>
-    <header class="page-header">
-      <h1 class="page-title">Administra tus permisos</h1>
-      <p class="page-description">
+
+
+    <header>
+      <p class="fs-md-3">Administra tus permisos</p>
+      <p class="fs-md-5">
         Revisa y administra los permisos que has otorgado a Isapre Banmédica. 
         Puedes autorizarlos o revocarlos cuando quieras.
       </p>
     </header>
 
-    <ng-container *ngIf="listLoadingState === LoadingState.LOADING && consents.length === 0">
-      <div class="loading-container">
-        <div class="spinner"></div>
-        <p>Cargando permisos...</p>
-      </div>
-    </ng-container>
-
-    <ng-container *ngIf="listLoadingState === LoadingState.ERROR && consents.length === 0">
-      <div class="error-container">
-        <div class="error-message">
-          <span class="error-icon">⚠</span>
-          <p>{{ errorMessage || 'Error al cargar los permisos' }}</p>
-          <button class="btn btn-primary" (click)="loadConsents()">
-            Reintentar
-          </button>
+    @if(isLoadingSignal()){
+      <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-secondary" role="status">
+        <span class="sr-only">Loading...</span>
         </div>
       </div>
-    </ng-container>
+        
+    }
 
-    <ng-container *ngIf="listLoadingState === LoadingState.SUCCESS || consents.length > 0">
+     @else{
+     
       <div class="consents-list">
-      <app-consent-card
-        *ngFor="let consent of consents; trackBy: trackByToken"
-        [consent]="consent"
-        [disabled]="isConsentInFlight(consent)"
-        [canAuthorize]="canAuthorize(consent)"
-        [canRevoke]="canRevoke(consent)"
-        (authorize)="onAuthorize($event)"
-        (revoke)="onRevoke($event)">
-      </app-consent-card>
-
-        <div *ngIf="consents.length === 0" class="empty-state">
+        @for(consent of consentsSignal(); track consent.token){
+          <app-consent-card
+            [consent]="consent">
+          </app-consent-card>
+        } @empty {
           <p>No hay permisos disponibles</p>
-        </div>
+        }
       </div>
-    </ng-container>
-
-    <app-mandate-modal
-      *ngIf="selectedConsent"
-      [consent]="selectedConsent"
-      [isLoading]="(isLoading && isModalOpen) || (selectedConsent && isConsentInFlight(selectedConsent))"
-      (close)="onModalClose()"
-      (authorize)="onModalAuthorize($event)"
-      (revoke)="onModalRevoke($event)">
-    </app-mandate-modal>
-
-    <app-toast></app-toast>
-  </div>
-</div>
+     }

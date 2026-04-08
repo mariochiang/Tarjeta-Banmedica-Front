@@ -1,12 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Observable, throwError, timeout } from 'rxjs';
+import { lastValueFrom, Observable, throwError, timeout } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ConsentFacade } from '../../features/consent/data/consent.facade';
 import { environment } from '../../../environments/environment';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { MandateModalComponent } from 'src/app/features/consent/components/mandate-modal/mandate-modal.component';
-import { Consent } from 'src/app/features/consent/domain/consent.model';
+import { Consent, ConsentRequest } from 'src/app/features/consent/domain/consent.model';
+import { HttpClient } from '@angular/common/http';
+import { PermisoDto } from 'src/app/features/consent/domain/dto/permiso.dto';
 
 export interface MandateLoadResult {
   pdfUrl: SafeResourceUrl | null;
@@ -20,6 +22,8 @@ export interface MandateResponse {
   mimeType?: string;
   url?: string;
 }
+
+
 
 export const MANDATE_ERROR_MESSAGES = {
   TIMEOUT: 'Tiempo de espera agotado al cargar el documento',
@@ -37,6 +41,8 @@ export class MandateService {
   private consentFacade = inject(ConsentFacade);
   private sanitizer = inject(DomSanitizer);
   private bsModalService = inject(BsModalService);
+
+  private http = inject(HttpClient);
   // ASA 27-02-2026 - Carga mandato con timeout y sanitización segura
   loadMandate(token: string): Observable<MandateLoadResult> {
     if (!token || token.trim() === '') {
@@ -128,7 +134,7 @@ export class MandateService {
     return this.sanitizer.sanitize(4, urlString) || urlString;
   }
 
-  openModalMandato (consent:Consent){
+  openModalMandato (consent:PermisoDto){
      const modalConfig2:ModalOptions<MandateModalComponent> = {
                            class: 'modal-dialog-centered modal-md modal-pandora-open',
                            backdrop: true,
@@ -138,6 +144,22 @@ export class MandateService {
                              consent,
                            }
                          };
-    const modal = this.bsModalService.show(MandateModalComponent, modalConfig2);
+    return this.bsModalService.show(MandateModalComponent, modalConfig2);
   }
+
+
+  getConsents(): Promise<PermisoDto[]> {
+
+        return lastValueFrom(this.http.get<PermisoDto[]>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/lista`));
+
+    }
+  
+  authorizeConsent(token: string): Promise<unknown> {
+      return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/autorizar`,{token}))
+    }
+  
+    revokeConsent(token: string): Promise<unknown> {
+      return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/revocar`,{token}))
+ 
+    }
 }

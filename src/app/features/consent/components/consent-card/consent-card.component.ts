@@ -1,5 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Consent, ConsentStatus, ConsentType } from '../../domain/consent.model';
+import { Component, Output, EventEmitter, inject, input, signal, OnDestroy } from '@angular/core';
+import { MandateService } from 'src/app/core-consent/services/mandate.service';
+import { Subscription } from 'rxjs';
+import { PermisoDto } from '../../domain/dto/permiso.dto';
 
 @Component({
   selector: 'app-consent-card',
@@ -7,42 +9,55 @@ import { Consent, ConsentStatus, ConsentType } from '../../domain/consent.model'
   templateUrl: './consent-card.component.html',
   styleUrls: ['./consent-card.component.scss']
 })
-export class ConsentCardComponent {
-  @Input() consent!: Consent;
-  @Input() disabled = false;
-  @Input() canAuthorize = true;
-  @Input() canRevoke = true;
-  @Output() authorize = new EventEmitter<Consent>();
-  @Output() revoke = new EventEmitter<Consent>();
+export class ConsentCardComponent implements OnDestroy {
+  
+  private mandateService = inject(MandateService);
 
-  ConsentStatus = ConsentStatus;
-  ConsentType = ConsentType;
+   consentSignal = input.required<PermisoDto>({'alias':'consent'});
 
-  private readonly statusClassMap: Partial<Record<ConsentStatus, string>> = {
-    [ConsentStatus.AUTHORIZED]: 'status-authorized',
-    [ConsentStatus.NOT_AUTHORIZED]: 'status-not-authorized',
-    [ConsentStatus.REVOKED]: 'status-revoked'
-  } as const;
+  public isSubmitingSignal = signal<boolean>(false);
+  @Output() authorize = new EventEmitter<PermisoDto>();
+  @Output() revoke = new EventEmitter<PermisoDto>();
+  private subModalResult: Subscription | undefined;
 
-  private readonly statusTextMap: Partial<Record<ConsentStatus, string>> = {
-    [ConsentStatus.AUTHORIZED]: 'Autorizado',
-    [ConsentStatus.NOT_AUTHORIZED]: 'Sin autorización',
-    [ConsentStatus.REVOKED]: 'Revocado'
-  } as const;
 
+  ngOnDestroy(): void {
+    this.subModalResult?.unsubscribe();
+  }
   onAuthorize(): void {
-    this.authorize.emit(this.consent);
+    const consent = this.consentSignal();
+    this.authorize.emit(this.consentSignal());
+    const modalRef = this.mandateService.openModalMandato(consent);
+    this.subModalResult = modalRef.content?.close.subscribe(async (res)=>{
+      if(res && res.autoriza===true){
+        try{
+          const response = await this.mandateService.authorizeConsent(consent.token)
+          /// incluir toast
+        }
+        catch(err){
+          console.log(err);
+          // incluir toast
+        }
+      }
+    })
   }
 
   onRevoke(): void {
-    this.revoke.emit(this.consent);
+    const consent = this.consentSignal();
+    this.authorize.emit(consent);
+    const modalRef = this.mandateService.openModalMandato(consent);
+    this.subModalResult = modalRef.content?.close.subscribe(async (res)=>{
+      if(res && res.autoriza===true){
+        try{
+          const response = await this.mandateService.revokeConsent(consent.token)
+          /// incluir toast
+        }
+        catch(err){
+          console.log(err);
+          // incluir toast
+        }
+      }
+    })
   }
 
-  getStatusClass(): string {
-    return this.statusClassMap[this.consent.status] ?? '';
-  }
-
-  getStatusText(): string {
-    return this.statusTextMap[this.consent.status] ?? '';
-  }
 }

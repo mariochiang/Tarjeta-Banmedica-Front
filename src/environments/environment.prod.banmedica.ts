@@ -4,7 +4,7 @@ export const environment = {
   API: 'https://afiliados.isaprebanmedica.cl/api',
   FRAMEWORK: 'https://afiliados.isaprebanmedica.cl/trx/api',
   AVATAR: 'https://misdatosmw.app.banmedica.cl/api',
-  API_V1: 'v1',
+  API_V1: '/v1',
   ISAPRE: 'B',
   apiUrl: 'https://bff-consent.banmedica.cl', // BFF - reemplazar en CI/CD
   apiTimeout: 20000,

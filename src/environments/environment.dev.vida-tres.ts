@@ -4,7 +4,7 @@ export const environment = {
   API: 'http://dev-afiliados-banmedica.apps.ocpdev.banmedica.cl/api',
   FRAMEWORK: 'http://dev-afiliados-banmedica.apps.ocpdev.banmedica.cl/trx/api',
   AVATAR: 'http://dev-misdatosmw.apps.ocpdev.banmedica.cl/api',
-  API_V1: 'v1',
+  API_V1: '/v1',
   ISAPRE: 'B',
   // BFF Consentimientos - mismo host que Swagger lista (requiere red/VPN corporativa)
  // apiUrl: 'https://dev-dev-isp-bff-transversales-consentimiento.preprod.oci.banmedica.cl',
