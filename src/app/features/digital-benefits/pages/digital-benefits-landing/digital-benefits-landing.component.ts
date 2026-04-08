@@ -74,13 +74,51 @@ export class DigitalBenefitsLandingComponent implements OnInit {
 
   readonly categoryLabels = ['Salud', 'Educación', 'Entretención', 'Bienestar'];
 
+  categories = [
+    {
+      title: 'Salud',
+      description: 'Beneficios orientados al cuidado de tu salud y la de tu familia.',
+      image:
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="%23dddddd"/><text x="60" y="65" font-size="14" text-anchor="middle" fill="%23333">IMG</text></svg>',
+      imageAlt: 'Categoría Salud'
+    },
+    {
+      title: 'Bienestar',
+      description: 'Beneficios para apoyar tu bienestar físico y mental.',
+      image: 'assets/images/categories/bienestar.png',
+      imageAlt: 'Categoría Bienestar'
+    },
+    {
+      title: 'Educación',
+      description: 'Descuentos y beneficios relacionados con educación y aprendizaje.',
+      image: 'assets/images/categories/educacion.png',
+      imageAlt: 'Categoría Educación'
+    },
+    {
+      title: 'Entretención',
+      description: 'Beneficios para disfrutar actividades, panoramas y tiempo libre.',
+      image: 'assets/images/categories/entretencion.png',
+      imageAlt: 'Categoría Entretención'
+    },
+    {
+      title: 'Vida diaria',
+      description: 'Beneficios pensados para resolver necesidades del día a día.',
+      image: 'assets/images/categories/vida-diaria.png',
+      imageAlt: 'Categoría Vida diaria'
+    },
+    {
+      title: 'Mascotas',
+      description: 'Beneficios para el cuidado y bienestar de tus mascotas.',
+      image: 'assets/images/categories/mascotas.png',
+      imageAlt: 'Categoría Mascotas'
+    }
+  ];
+
   private consentFacade = inject(ConsentFacade);
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
   private errorNotificationService = inject(ErrorNotificationService);
 
-  // ASA 23-03-2026
-  // Con APIs reales, toma el permiso de tarjeta desde el BFF; si ya está autorizado muestra la vista con QR sin pasar por el hero.
   ngOnInit(): void {
     if (!environment.enableMockData) {
       this.consentFacade
@@ -105,15 +143,11 @@ export class DigitalBenefitsLandingComponent implements OnInit {
     }
   }
 
-  // ASA 23-03-2026
-  // Abre el modal de mandato reutilizado (mismo flujo que consentimientos, sin lista intermedia).
   openMandateModal(): void {
     this.isModalOpen = true;
     this.cdr.markForCheck();
   }
 
-  // ASA 23-03-2026
-  // Cierra el modal; ignora cierre mientras corre la autorización para no cortar la petición.
   onModalClose(): void {
     if (this.modalOperationLoading) {
       return;
@@ -122,8 +156,6 @@ export class DigitalBenefitsLandingComponent implements OnInit {
     this.cdr.markForCheck();
   }
 
-  // ASA 23-03-2026
-  // Llama al BFF para autorizar el token; en éxito muestra banner + QR placeholder y toast.
   onModalAuthorize(consent: Consent): void {
     const token = consent?.token?.trim();
     if (!token) {
@@ -177,8 +209,6 @@ export class DigitalBenefitsLandingComponent implements OnInit {
       });
   }
 
-  // ASA 23-03-2026
-  // Enlaza el texto de ayuda con la tercera pregunta del FAQ y hace scroll suave.
   onWalletHelpClick(event: Event): void {
     event.preventDefault();
     this.cdr.markForCheck();

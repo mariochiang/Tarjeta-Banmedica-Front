@@ -32,9 +32,20 @@
       <h2 id="digital-benefits-categories-title" class="digital-benefits__categories-title">
         Conoce los descuentos disponibles en distintas categorías
       </h2>
-      <ul class="digital-benefits__categories-list">
-        <li *ngFor="let cat of categoryLabels" class="digital-benefits__categories-chip">{{ cat }}</li>
-      </ul>
+
+      <div class="digital-benefits__categories-grid">
+        <app-category-card
+          *ngFor="let category of categories"
+          [title]="category.title"
+          [description]="category.description"
+          [image]="category.image"
+          [imageAlt]="category.imageAlt">
+        </app-category-card>
+      </div>
+
+      <p class="digital-benefits__categories-note">
+        *La disponibilidad de los beneficios puede variar según el convenio.
+      </p>
     </div>
   </section>
 
@@ -70,8 +81,6 @@
       <bm-frequent-questions [customText]="faqCustomText"></bm-frequent-questions>
     </div>
   </section>
-
-
 
   <app-toast></app-toast>
 </div>

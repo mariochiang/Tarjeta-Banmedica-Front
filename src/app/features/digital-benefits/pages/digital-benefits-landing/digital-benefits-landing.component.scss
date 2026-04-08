@@ -4,11 +4,11 @@
 // Layout Beneficios: hero gris (Figma), categorías, FAQ; éxito con banner verde + QR placeholder (mismas variables que consentimientos).
 .digital-benefits {
   min-height: 100vh;
-  background: $bg-light;
+  background: #f3f3f3;
   padding-bottom: $spacing-xl;
 
   &__inner {
-    max-width: 800px;
+    max-width: 1100px;
     margin: 0 auto;
     padding-left: $spacing-md;
     padding-right: $spacing-md;
@@ -79,6 +79,20 @@
   &__categories {
     padding: 0 0 $spacing-xl;
   }
+  &__categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: $spacing-md;
+}
+&__categories-note {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #efefef;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #666;
+}
 
   &__categories-title {
     font-size: $font-size-lg;
