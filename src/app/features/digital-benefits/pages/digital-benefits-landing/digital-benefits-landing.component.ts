@@ -70,9 +70,9 @@ export class DigitalBenefitsLandingComponent implements OnInit {
     }
   ];
 
-  readonly categoryLabels = ['Salud', 'Educación', 'Entretención', 'Bienestar'];
+  readonly faqCustomText = this.buildFaqCustomText();
 
-  expandedFaqId: string | null = null;
+  readonly categoryLabels = ['Salud', 'Educación', 'Entretención', 'Bienestar'];
 
   private consentFacade = inject(ConsentFacade);
   private destroyRef = inject(DestroyRef);
@@ -178,18 +178,22 @@ export class DigitalBenefitsLandingComponent implements OnInit {
   }
 
   // ASA 23-03-2026
-  // Acordeón FAQ: un ítem abierto a la vez; contenido estático (no viene del API de consentimiento).
-  toggleFaq(id: string): void {
-    this.expandedFaqId = this.expandedFaqId === id ? null : id;
-    this.cdr.markForCheck();
-  }
-
-  // ASA 23-03-2026
-  // Enlaza el texto de ayuda con la pregunta FAQ 3 y hace scroll suave (misma página).
+  // Enlaza el texto de ayuda con la tercera pregunta del FAQ y hace scroll suave.
   onWalletHelpClick(event: Event): void {
     event.preventDefault();
-    this.expandedFaqId = '3';
     this.cdr.markForCheck();
-    setTimeout(() => document.getElementById('faq-3')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+    setTimeout(() => document.getElementById('collapse3')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+  }
+
+  private buildFaqCustomText(): { questions: Record<string, { content: string }> } {
+    const questions: Record<string, { content: string }> = {
+      number: { content: String(this.faqItems.length) }
+    };
+    this.faqItems.forEach((item, index) => {
+      const n = index + 1;
+      questions['question' + n] = { content: item.question };
+      questions['answer' + n] = { content: item.answer };
+    });
+    return { questions };
   }
 }

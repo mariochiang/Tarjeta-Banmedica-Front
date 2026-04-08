@@ -1,0 +1,42 @@
+.frequent-questions {
+    padding-bottom: 168px;
+    @media (max-width: 768px) {
+        padding-bottom: 142px;
+    } 
+    img {
+        max-width: 300px;
+    }
+    
+    .active {
+        font-weight: bolder;
+    }
+    .rotate {
+        transform: rotate(180deg) !important;
+    }
+    @media (min-width: 992px) {
+        .collapse-button {
+            padding-left: 24px;
+            padding-right: 24px;
+            .material-icons {
+                right: 24px;
+            }
+            p {
+                font-size: 16px;
+            }
+        }
+    }
+    .title-questions {
+        width: 93%;
+    }
+}
+
+:host ::ng-deep .questions {
+    ul {
+        margin-left: -22px !important;
+        margin-bottom: 0px;
+    }
+    p {
+        color: inherit !important;
+        margin-bottom: 0px;
+    }
+}

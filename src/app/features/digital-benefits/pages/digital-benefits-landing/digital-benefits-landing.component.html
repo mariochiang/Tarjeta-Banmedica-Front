@@ -67,24 +67,7 @@
 
   <section class="digital-benefits__faq" id="faq-billetera">
     <div class="digital-benefits__inner">
-      <h2 class="digital-benefits__faq-heading">¿Tienes dudas? Te ayudamos a resolverlas</h2>
-      <ul class="digital-benefits__faq-list">
-        <li *ngFor="let item of faqItems" class="digital-benefits__faq-item" [id]="'faq-' + item.id">
-          <button
-            type="button"
-            class="digital-benefits__faq-question"
-            [attr.aria-expanded]="expandedFaqId === item.id"
-            (click)="toggleFaq(item.id)">
-            <span>{{ item.question }}</span>
-            <span class="digital-benefits__faq-toggle" aria-hidden="true">{{
-              expandedFaqId === item.id ? '−' : '+'
-            }}</span>
-          </button>
-          <div class="digital-benefits__faq-answer" *ngIf="expandedFaqId === item.id">
-            <p>{{ item.answer }}</p>
-          </div>
-        </li>
-      </ul>
+      <bm-frequent-questions [customText]="faqCustomText"></bm-frequent-questions>
     </div>
   </section>
 
