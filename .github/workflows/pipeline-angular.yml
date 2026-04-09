@@ -149,7 +149,7 @@ jobs:
           # Configuración del Ingress para el tráfico HTTP.
           ingress-class-name: 'nginx-internal'
           ingress-host: ${{ vars.INGRESS_HOST_BANMEDICA }}
-          ingress-path: '["/"]'
+          ingress-path: '["/consentimiento-front/"]'
           ingress-enabled: true
           ingress-tls: true
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
@@ -212,7 +212,7 @@ jobs:
           # Configuración del Ingress para el tráfico HTTP.
           ingress-class-name: 'nginx-internal'
           ingress-host: ${{ vars.INGRESS_HOST_VIDATRES  }}
-          ingress-path: '["/"]'
+          ingress-path: '["/consentimiento-front/"]'
           ingress-enabled: true
           ingress-tls: true
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
