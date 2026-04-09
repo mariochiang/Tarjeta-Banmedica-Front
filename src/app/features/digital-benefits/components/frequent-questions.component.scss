@@ -13,6 +13,18 @@
     .rotate {
         transform: rotate(180deg) !important;
     }
+    .collapse-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+    }
     @media (min-width: 992px) {
         .collapse-button {
             padding-left: 24px;

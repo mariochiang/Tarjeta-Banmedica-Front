@@ -7,10 +7,15 @@
          
                 <div class="custom__collapse custom__collapse--shadow rounded-sm " [ngClass]="{'mb-4': !last}"> 
                 <div>
-                    <a class="collapse-button" data-toggle="collapse" [href]="'#collapse' + question.id" role="button" aria-expanded="false" aria-controls="collapse1" (click)="collapse($event, question.id)"> 
+                    <button
+                      type="button"
+                      class="collapse-button"
+                      [attr.aria-expanded]="!!question.expanded"
+                      [attr.aria-controls]="'collapse' + question.id"
+                      (click)="collapse($event, question.id)">
                      <p [ngClass]="{'active': question.expanded}" class="title-questions text-body">{{question.title}}</p>
                      <i class="material-icons text-primary" [ngClass]="{'rotate': question.expanded}">arrow_drop_down_circle</i>
-                    </a>
+                    </button>
                     <div class="collapse" [ngClass]="{'show': question.expanded}" [id]="'collapse' + question.id"> 
                      <div class="px-3 px-lg-4 pb-3"> 
                       <div class="mb-0 text-body questions" [innerHTML]="question.answer"></div>
