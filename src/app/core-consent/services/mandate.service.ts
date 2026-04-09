@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { lastValueFrom, Observable, throwError, timeout } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -9,6 +9,7 @@ import { MandateModalComponent } from 'src/app/features/consent/components/manda
 import { Consent, ConsentRequest } from 'src/app/features/consent/domain/consent.model';
 import { HttpClient } from '@angular/common/http';
 import { PermisoDto } from 'src/app/features/consent/domain/dto/permiso.dto';
+import { MandatoDto } from 'src/app/features/consent/domain/dto/mandato.dto';
 
 export interface MandateLoadResult {
   pdfUrl: SafeResourceUrl | null;
@@ -44,60 +45,10 @@ export class MandateService {
 
   private http = inject(HttpClient);
   // ASA 27-02-2026 - Carga mandato con timeout y sanitización segura
-  loadMandate(token: string): Observable<MandateLoadResult> {
-    if (!token || token.trim() === '') {
-      return throwError(() => ({
-        error: MANDATE_ERROR_MESSAGES.INVALID_TOKEN,
-        pdfUrl: null,
-        mandateText: MANDATE_ERROR_MESSAGES.INVALID_TOKEN
-      }));
-    }
+  loadMandate(token: string): Promise<Blob> {
 
-    return this.consentFacade.getMandate(token).pipe(
-      timeout(environment.mandateTimeout),
-      map((response: MandateResponse) => {
-        if (response.url) {
-          const sanitizedUrl = this.sanitizer.sanitize(4, response.url) || response.url;
-          const urlWithParams = sanitizedUrl.includes('?') 
-            ? `${sanitizedUrl}&${environment.pdfViewerParams.replace('#', '')}`
-            : `${sanitizedUrl}${environment.pdfViewerParams}`;
-          const safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(urlWithParams);
-          return {
-            pdfUrl: safeUrl,
-            mandateText: `[Documento disponible en: ${sanitizedUrl}]`
-          };
-        }
-
-        if (response.content && response.content.length > 0) {
-          try {
-            const pdfBlob = this.base64ToBlob(response.content, response.mimeType || environment.pdfDefaultMimeType);
-            const pdfBlobUrl = URL.createObjectURL(pdfBlob);
-            const urlWithParams = `${pdfBlobUrl}${environment.pdfViewerParams}`;
-            const safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(urlWithParams);
-            return {
-              pdfUrl: safeUrl,
-              mandateText: '[Documento PDF incrustado]',
-              blobUrl: pdfBlobUrl
-            };
-          } catch (error) {
-            throw new Error(MANDATE_ERROR_MESSAGES.PDF_ERROR);
-          }
-        }
-
-        return {
-          pdfUrl: null,
-          mandateText: MANDATE_ERROR_MESSAGES.EMPTY_CONTENT
-        };
-      }),
-      catchError(error => {
-        const errorMessage = error?.message || MANDATE_ERROR_MESSAGES.LOAD_ERROR;
-        return throwError(() => ({
-          error: errorMessage,
-          pdfUrl: null,
-          mandateText: errorMessage
-        }));
-      })
-    );
+    return  lastValueFrom(this.http.get(`${environment.FRAMEWORK}${environment.API_V1}/permisos/mandato?token=${token}`,{responseType:'blob'}))
+    
   }
 
   // ASA 27-02-2026 - Convierte base64 a Blob usando Uint8Array.from para mejor rendimiento
@@ -136,12 +87,12 @@ export class MandateService {
 
   openModalMandato (consent:PermisoDto){
      const modalConfig2:ModalOptions<MandateModalComponent> = {
-                           class: 'modal-dialog-centered modal-md modal-pandora-open',
+                           class: 'modal-dialog-centered modal-xl modal-pandora-open',
                            backdrop: true,
                            ignoreBackdropClick: true,
                            keyboard: true,
                            initialState:{
-                             consent,
+                             consentSignal :signal(consent),
                            }
                          };
     return this.bsModalService.show(MandateModalComponent, modalConfig2);

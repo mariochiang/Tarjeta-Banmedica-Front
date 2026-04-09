@@ -42,6 +42,7 @@ export function initializeApp(sopAppInitService: SopAppInitService,embeddedServi
   imports: [BrowserModule,
         AppRoutingModule,
         RouterModule,
+        
         NgSonOfPandoraModule,
         IsapreDigitalModule,
         BrowserAnimationsModule,

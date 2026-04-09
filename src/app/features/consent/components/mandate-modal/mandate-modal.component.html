@@ -1,96 +1,92 @@
-<div class="modal-container" #modalContainer>
-    <div class="modal-header">
-      <h2 class="modal-title" [id]="'modal-title-' + consent.token">Autorización de {{ consent.nombre | titlecase}}</h2>
-      <div class="modal-actions">
-        <button 
-          type="button"
-          class="modal-close"
-          (click)="onClose()"
-          [disabled]="isLoading"
-          aria-label="Cerrar modal">
-          ×
-        </button>
-      </div>
+@let consent = consentSignal();
+@if (consent) {
+  @let consentimientoAutorizado = consent.estado === "AUTORIZADO";
+  <div class="modal-header">
+    <h5 class="modal-title">
+      <strong>Autorización de {{ consent.nombre | titlecase }}</strong>
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="onClose()"
+    >
+      <em class="material-icons">close</em>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div>
+      <!-- ASA 27-02-2026 - Loading state mientras se carga el PDF -->
+      <!-- ASA 27-02-2026 - Si hay PDF, lo muestro en iframe -->
+      @let pdfUrl = pdfUrlSignal();
+      @if (pdfUrl) {
+        <div class="frame-pdf">
+          <ng2-pdfjs-viewer
+            [pdfSrc]="pdfUrl"
+            [externalWindow]="false"
+            [download]="false"
+            [print]="false"
+            [openFile]="false"
+            [viewBookmark]="false"
+          ></ng2-pdfjs-viewer>
+        </div>
+      }
     </div>
 
-    <div class="modal-body">
-      <div class="mandate-content" [id]="'modal-description-' + consent.token">
-        <!-- ASA 27-02-2026 - Loading state mientras se carga el PDF -->
-        <div class="mandate-loading" *ngIf="isLoadingMandate" role="status" aria-live="polite">
-          <div class="spinner" aria-hidden="true"></div>
-          <p>Cargando documento...</p>
-        </div>
-        
-        <!-- ASA 27-02-2026 - Si hay PDF, lo muestro en iframe -->
-        <div class="mandate-text" *ngIf="pdfUrl && !isLoadingMandate">
-          <iframe 
-            [src]="pdfUrl" 
-            width="100%" 
-            height="100%" 
-            frameborder="0"
-            class="mandate-iframe"
-            type="application/pdf">
-          </iframe>
-        </div>
-        
-        <!-- ASA 27-02-2026 - Fallback: solo muestro texto si no hay PDF y no está cargando -->
-        <div class="mandate-text" *ngIf="!pdfUrl && !isLoadingMandate && mandateText">
-          <pre>{{ mandateText }}</pre>
-        </div>
-      </div>
-
+    @if (!consentimientoAutorizado) {
       <!-- ASA 27-02-2026 - Checkbox solo visible cuando NO está autorizado (para autorizar) -->
-      <div class="mandate-acceptance" *ngIf="!canShowRevokeButton()">
+      <div>
         <div class="custom-control custom-checkbox">
-          <input 
-            type="checkbox" 
-            class="custom-control-input" 
+          <input
+            type="checkbox"
+            class="custom-control-input"
             id="acceptCheckbox"
             [checked]="acceptedSignal()"
             (change)="checkboxUpdate()"
-            [disabled]="isLoading">
+          />
           <label class="custom-control-label" for="acceptCheckbox">
             Acepto la autorización de {{ consent.nombre | titlecase }}.
           </label>
         </div>
       </div>
-    </div>
+    }
+  </div>
 
-    <div class="modal-footer">
-      <button 
-        type="button"
-        class="btn btn-outline-danger"
-        (click)="onClose()"
-        [disabled]="isLoading">
-        CANCELAR
-      </button>
-      
-      <!-- ASA 27-02-2026 - Botón "ANULAR AUTORIZACIÓN" solo visible cuando estado_registro === AUTORIZADO -->
-      <button 
-        *ngIf="canShowRevokeButton()"
-        type="button"
-        class="btn btn-outline-primary"
-        [class.btn-loading]="isLoading"
-        [class.disabled]="isLoading"
-        [disabled]="isLoading"
-        (click)="onRevoke()">
-        <div *ngIf="isLoading" role="status" class="spinner-border text-primary">
-          <span class="sr-only">Loading...</span>
+  <div class="modal-footer">
+    <div class="w-100">
+      <div class="row justify-content-md-end">
+        <div class="col-12 col-md-4 col-xl-3">
+          <button
+            type="button"
+            class="btn btn-outline-primary w-100"
+            (click)="onClose()"
+          >
+            CANCELAR
+          </button>
         </div>
-        <span *ngIf="!isLoading">ANULAR AUTORIZACIÓN</span>
-      </button>
-      
-      <!-- ASA 27-02-2026 - Botón "AUTORIZAR" solo visible cuando NO está autorizado -->
-      <button 
-        *ngIf="!canShowRevokeButton()"
-        type="button"
-        class="btn btn-primary"
-        [disabled]="!acceptedSignal() || isLoading"
-        (click)="onAuthorize()">
-        <div *ngIf="isLoading" role="status" class="spinner-border text-primary">
-          <span class="sr-only">Loading...</span>
+        <div class="col-12 col-md-4 col-xl-3">
+          @if (consentimientoAutorizado) {
+            <button
+              type="button"
+              class="btn btn-outline-primary w-100"
+              (click)="onRevoke()"
+            >
+              <span>ANULAR AUTORIZACIÓN</span>
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-primary w-100"
+              [disabled]="!acceptedSignal()"
+              (click)="onAuthorize()"
+            >
+              <span>AUTORIZAR</span>
+            </button>
+          }
         </div>
-        <span *ngIf="!isLoading">AUTORIZAR</span>
-      </button>
+      </div>
     </div>
   </div>
+}

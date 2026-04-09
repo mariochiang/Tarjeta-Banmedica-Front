@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { IsapreDigitalModule } from '@banmedica-org/isapre-digital';
 import { RouterModule } from '@angular/router';
+import { PdfJsViewerModule } from 'ng2-pdfjs-viewer';
 
 @NgModule({
   declarations: [
@@ -14,6 +15,7 @@ import { RouterModule } from '@angular/router';
     ReactiveFormsModule,
     FormsModule,
     DynamicTextComponent,
+    PdfJsViewerModule,
     JsonPipe,
     RouterModule
   ],
@@ -21,6 +23,7 @@ import { RouterModule } from '@angular/router';
     DynamicTextComponent,
     IsapreDigitalModule,
     ReactiveFormsModule,
+    PdfJsViewerModule,
     FormsModule,
     RouterModule
   ]
