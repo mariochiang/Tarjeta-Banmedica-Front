@@ -36,28 +36,27 @@ export class FrequentQuestionsComponent {
     // Generar el arreglo
     const array = Array.from({ length: numberOfItems }, (_, index) => ({
       id: index + 1,
-      title: titles[index] || 'Título por defecto', 
-      answer: answers[index] || 'Respuesta por defecto'
+      title: titles[index] || 'Título por defecto',
+      answer: answers[index] || 'Respuesta por defecto',
+      expanded: false
     }));
     this.questions = array;
 
   }
 
   collapse(event: Event, id: number) {
-    console.log(event);
-    
     event.preventDefault();
-    const collapseElement = document.getElementById(`collapse${id}`);
-    if (collapseElement) {
-      const pos = this.questions.map((e: { id: any; }) => e.id).indexOf(id);
-      this.questions = this.questions.map((question: any, index: number) => {
-        console.log(index, pos);
-        
-        return {
-          ...question,
-          expanded: (index === pos) ?  !question.expanded : false,
-        };
-      });
+    event.stopPropagation();
+    if (!this.questions?.length) {
+      return;
     }
+    const pos = this.questions.findIndex((e: { id: number }) => e.id === id);
+    if (pos === -1) {
+      return;
+    }
+    this.questions = this.questions.map((question: any, index: number) => ({
+      ...question,
+      expanded: index === pos ? !question.expanded : false
+    }));
   }
 }
