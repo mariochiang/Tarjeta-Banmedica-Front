@@ -1,10 +1,9 @@
 @use '../../../../../styles/variables' as *;
 
 // ASA 23-03-2026
-// Layout Beneficios: hero gris (Figma), categorías, FAQ; éxito con banner verde + QR placeholder (mismas variables que consentimientos).
 .digital-benefits {
   min-height: 100vh;
-  background: #f3f3f3;
+  background: $bg-white;
   padding-bottom: $spacing-xl;
 
   &__inner {
@@ -20,8 +19,8 @@
 
   &__hero {
     background: $gray-light;
-    padding: $spacing-xl $spacing-md $spacing-xl;
-    margin-bottom: $spacing-lg;
+    padding: $spacing-xl 0 $spacing-xl;
+    margin-bottom: 0;
   }
 
   &__title {
@@ -37,6 +36,7 @@
     line-height: 1.6;
     color: $text-color-secondary;
     margin: 0 0 $spacing-md 0;
+    max-width: 760px;
   }
 
   &__help {
@@ -77,28 +77,34 @@
   }
 
   &__categories {
-    padding: 0 0 $spacing-xl;
+    padding: 48px 0 $spacing-xl;
+    margin-top: 0;
+    background: transparent;
+    border-top: none;
   }
-  &__categories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: $spacing-md;
-}
-&__categories-note {
-  margin-top: 16px;
-  padding: 10px 14px;
-  background: #efefef;
-  border-radius: 8px;
-  font-size: 12px;
-  color: #666;
-}
 
   &__categories-title {
     font-size: $font-size-lg;
     font-weight: $font-weight-semibold;
     color: $text-color-primary;
-    margin: 0 0 $spacing-md 0;
+    margin: 0 0 $spacing-lg 0;
+    text-align: left;
+  }
+
+  &__categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 0;
+  }
+
+  &__categories-note {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: #efefef;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #666;
   }
 
   &__categories-list {
@@ -123,6 +129,7 @@
 
   &__success {
     padding: $spacing-lg 0 $spacing-xl;
+    background: $bg-white;
   }
 
   &__banner {
@@ -294,6 +301,14 @@
   }
 }
 
+@media (max-width: 991px) {
+  .digital-benefits {
+    &__categories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
 @media (max-width: 576px) {
   .digital-benefits {
     &__title {
@@ -302,6 +317,14 @@
 
     &__categories-title {
       font-size: $font-size-md;
+    }
+
+    &__categories {
+      padding-top: $spacing-xl;
+    }
+
+    &__categories-grid {
+      grid-template-columns: 1fr;
     }
   }
 }
