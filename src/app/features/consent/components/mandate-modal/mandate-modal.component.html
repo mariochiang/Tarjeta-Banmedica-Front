@@ -41,6 +41,14 @@
           ></ng2-pdfjs-viewer>
         </div>
       }
+      @else {
+        <div class="w-100 py-5 d-flex justify-content-center">
+          <div role="status" class="spinner-border text-secondary">
+                <span class="sr-only">Loading...</span>
+              </div>
+        </div>
+        
+      }
     </div>
 
     @if (!consentimientoAutorizado) {

@@ -1,7 +1,6 @@
 import { TitleCasePipe } from "@angular/common";
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   computed,
   EventEmitter,
@@ -49,10 +48,9 @@ export class MandateModalComponent implements OnInit, OnDestroy {
   }>();
 
   public acceptedSignal = signal(false);
-  public pdfUrlSignal = signal<string | undefined>(undefined);
+  public pdfUrlSignal = signal<Blob | undefined>(undefined);
   private mandateService = inject(MandateService);
 
-  private cdr = inject(ChangeDetectorRef);
   private bsModalRef = inject(BsModalRef);
   public consentSignalSet: WritableSignal<PermisoDto | undefined> =
     signal(undefined);
@@ -73,7 +71,7 @@ export class MandateModalComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     if (this.consentSignal()) {
-      this.consentSignalSet.set({ ...this.consentSignal()! });
+      this.consentSignalSet.set({...this.consentSignal()!} );
       this.loadMandate();
     } else {
       throw new Error(
@@ -91,8 +89,7 @@ export class MandateModalComponent implements OnInit, OnDestroy {
     try {
       const concent = this.consentSignal()!; // debe existir ya que biene de injeccion por ngx-modal
       const res = await this.mandateService.loadMandate(concent.token);
-      const url = URL.createObjectURL(res);
-      this.pdfUrlSignal.set(url);
+      this.pdfUrlSignal.set(res);
     } catch (err) {
       console.log(err);
     }
@@ -103,27 +100,24 @@ export class MandateModalComponent implements OnInit, OnDestroy {
     this.bsModalRef.hide();
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void>{
     const consent = { ...this.consentSignal()! };
-
-    if (consent.estado === "SIN_AUTORIZACION") {
-      try {
-        this.mandateService.authorizeConsent(consent.token);
-      } catch (err) {}
-
-      this.close.emit({ autoriza: true, consent });
-    } else {
-      try {
-        this.mandateService.revokeConsent(consent.token);
-      } catch (err) {}
-      this.close.emit({ autoriza: false, consent });
+    try {
+      if (consent.estado === "SIN_AUTORIZACION") { 
+        await this.mandateService.authorizeConsent(consent.token);
+        this.close.emit({ autoriza: true, consent });
+      } else {
+        await this.mandateService.revokeConsent(consent.token);
+        this.close.emit({ autoriza: false, consent });
+      }
     }
-
+    catch (err) {
+      console.log(err);
+    }
     this.bsModalRef.hide();
   }
 
   checkboxUpdate() {
     this.acceptedSignal.set(!this.acceptedSignal());
-    this.cdr.markForCheck();
   }
 }

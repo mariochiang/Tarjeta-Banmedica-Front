@@ -29,8 +29,24 @@ export class ManagePermissionsComponent implements OnInit {
   
   async loadConsents(): Promise<void> {
     try{
-      const res = await this.mandateService.getConsents();
-      this.consentsSignal.set(res);
+      let res = await this.mandateService.getConsents();
+      res = res.map((p)=>{return {...p,code:'WALLET'}})
+      const imagenes= res.reduce((acc:string[],item)=>{
+        
+        acc.push(item.code);
+        return acc;
+      },[])
+      const mapper = new Map<string,Promise<string>>();
+      for(let img of imagenes){
+        mapper.set(img,this.contextualSupportService.getImage('adm',img))
+        
+      }
+      const final :PermisoDto[] = await Promise.all(res.map(async (r)=>{
+        const f :PermisoDto= {...r,image:await mapper.get(r.code)!};
+        return f;
+      }))
+
+      this.consentsSignal.set(final);
       this.isLoadingSignal.set(false);
     }
     catch(err){

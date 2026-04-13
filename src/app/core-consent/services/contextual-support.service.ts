@@ -85,9 +85,9 @@ export class ContextualSupportService {
   async getImage(section: string, name: string, module: string = this.sopSessionService.getModuleId()): Promise<any> {
     console.log('getImage');
     const isapre = environment.ISAPRE;
-    const image:any =  await this.http.get(
+    const image:any =  await lastValueFrom(this.http.get(
       `${environment.API}/v1/module/${module}/image/group/${isapre}/section/${section}/name/${name}`
-    ).toPromise();
+    ));
 
     return image?.data?.content;
   }

@@ -8,7 +8,7 @@ import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { MandateModalComponent } from 'src/app/features/consent/components/mandate-modal/mandate-modal.component';
 import { Consent, ConsentRequest } from 'src/app/features/consent/domain/consent.model';
 import { HttpClient } from '@angular/common/http';
-import { PermisoDto } from 'src/app/features/consent/domain/dto/permiso.dto';
+import { PermisoDto, PermisoResponse } from 'src/app/features/consent/domain/dto/permiso.dto';
 import { MandatoDto } from 'src/app/features/consent/domain/dto/mandato.dto';
 
 export interface MandateLoadResult {
@@ -99,10 +99,8 @@ export class MandateService {
   }
 
 
-  getConsents(): Promise<PermisoDto[]> {
-
-        return lastValueFrom(this.http.get<PermisoDto[]>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/lista`));
-
+  getConsents(): Promise<PermisoResponse[]> {
+    return lastValueFrom(this.http.get<PermisoResponse[]>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/lista`));
     }
   
   authorizeConsent(token: string): Promise<boolean> {
