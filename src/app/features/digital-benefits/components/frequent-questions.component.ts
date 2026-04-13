@@ -4,7 +4,6 @@ import { environment } from '../../../../environments/environment';
 
 @Component({
     selector: 'bm-frequent-questions',
-    standalone: true,
     imports: [CommonModule],
     templateUrl: './frequent-questions.component.html',
     styleUrl: './frequent-questions.component.scss'

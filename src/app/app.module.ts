@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { APP_INITIALIZER, LOCALE_ID, NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule, inject, provideAppInitializer } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { CommonModule, registerLocaleData } from '@angular/common';
 import localeCl from '@angular/common/locales/es-CL';
@@ -64,12 +64,10 @@ export function initializeApp(sopAppInitService: SopAppInitService,embeddedServi
             provide: LOCALE_ID,
             useValue: 'es-CL'
         },
-     {
-            provide: APP_INITIALIZER,
-            useFactory: initializeApp,
-            deps: [SopAppInitService],
-            multi: true
-        },
+     provideAppInitializer(() => {
+        const initializerFn = (initializeApp)(inject(SopAppInitService));
+        return initializerFn();
+      }),
         provideHttpClient(withInterceptorsFromDi())
     ]
 })

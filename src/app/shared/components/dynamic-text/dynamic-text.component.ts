@@ -3,11 +3,10 @@ import { CommonModule } from "@angular/common";
 import { IText } from "./model/text.model";
 
 @Component({
-  selector: "app-dynamic-text",
-  templateUrl: "./dynamic-text.component.html",
-  imports: [CommonModule],
-  styleUrls: ["./dynamic-text.component.scss"],
-  standalone: true,
+    selector: "app-dynamic-text",
+    templateUrl: "./dynamic-text.component.html",
+    imports: [CommonModule],
+    styleUrls: ["./dynamic-text.component.scss"]
 })
 export class DynamicTextComponent {
   _itemTextSignal = input.required<IText>({ alias: "inputText" });
