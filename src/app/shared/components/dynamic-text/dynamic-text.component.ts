@@ -1,11 +1,11 @@
 import { Component, computed, input } from "@angular/core";
-import { CommonModule } from "@angular/common";
+
 import { IText } from "./model/text.model";
 
 @Component({
     selector: "app-dynamic-text",
     templateUrl: "./dynamic-text.component.html",
-    imports: [CommonModule],
+    imports: [],
     styleUrls: ["./dynamic-text.component.scss"]
 })
 export class DynamicTextComponent {

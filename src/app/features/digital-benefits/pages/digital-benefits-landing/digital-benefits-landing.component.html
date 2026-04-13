@@ -1,151 +1,141 @@
 <div class="digital-benefits">
-  <section class="digital-benefits__hero" *ngIf="!showAuthorizedView">
-    <div class="digital-benefits__inner">
-      <h1 class="digital-benefits__title">
-        ¡Buenas noticias! Ya tienes disponible tu Tarjeta Digital de Beneficios
-      </h1>
-
-      <p class="digital-benefits__lead">
-        Autoriza tu tarjeta y accede a descuentos exclusivos en salud, educación, entretención y más.
-        Guárdala en tu billetera digital y llévala contigo en tu celular.
-      </p>
-
-      <p class="digital-benefits__help">
-        <button class="digital-benefits__help-link" (click)="onWalletHelpClick($event)">
-          ¿Qué es una billetera digital?
+  @if (!showAuthorizedView) {
+    <section class="digital-benefits__hero">
+      <div class="digital-benefits__inner">
+        <h1 class="digital-benefits__title">
+          ¡Buenas noticias! Ya tienes disponible tu Tarjeta Digital de Beneficios
+        </h1>
+        <p class="digital-benefits__lead">
+          Autoriza tu tarjeta y accede a descuentos exclusivos en salud, educación, entretención y más.
+          Guárdala en tu billetera digital y llévala contigo en tu celular.
+        </p>
+        <p class="digital-benefits__help">
+          <button class="digital-benefits__help-link" (click)="onWalletHelpClick($event)">
+            ¿Qué es una billetera digital?
+          </button>
+        </p>
+        <button
+          class="btn btn-primary digital-benefits__cta"
+          (click)="openMandateModal()"
+          [disabled]="modalOperationLoading">
+          AUTORIZAR MI TARJETA
         </button>
-      </p>
-
-      <button
-        class="btn btn-primary digital-benefits__cta"
-        (click)="openMandateModal()"
-        [disabled]="modalOperationLoading">
-        AUTORIZAR MI TARJETA
-      </button>
-    </div>
-  </section>
-
-  <section class="digital-benefits__categories" *ngIf="!showAuthorizedView">
-    <div class="digital-benefits__inner">
-      <h2 class="digital-benefits__categories-title">
-        Conoce los descuentos disponibles en distintas categorías
-      </h2>
-
-      <div class="digital-benefits__categories-grid">
-        <app-category-card
-          *ngFor="let category of categories"
-          [title]="category.title"
-          [description]="category.description"
-          [image]="category.image"
-          [imageAlt]="category.imageAlt">
-        </app-category-card>
       </div>
+    </section>
+  }
 
-      <p class="digital-benefits__categories-note">
-        *La disponibilidad de los beneficios puede variar según el convenio.
-      </p>
-    </div>
-  </section>
+  @if (!showAuthorizedView) {
+    <section class="digital-benefits__categories">
+      <div class="digital-benefits__inner">
+        <h2 class="digital-benefits__categories-title">
+          Conoce los descuentos disponibles en distintas categorías
+        </h2>
+        <div class="digital-benefits__categories-grid">
+          @for (category of categories; track category) {
+            <app-category-card
+              [title]="category.title"
+              [description]="category.description"
+              [image]="category.image"
+              [imageAlt]="category.imageAlt">
+            </app-category-card>
+          }
+        </div>
+        <p class="digital-benefits__categories-note">
+          *La disponibilidad de los beneficios puede variar según el convenio.
+        </p>
+      </div>
+    </section>
+  }
 
-  <section class="digital-benefits__steps" *ngIf="!showAuthorizedView">
-    <div class="digital-benefits__inner">
-      <h2 class="digital-benefits__steps-title">
-        Empieza a usar tu tarjeta digital en 2 pasos
-      </h2>
-
-      <div class="digital-benefits__steps-list">
-        <div class="digital-benefits__step">
-          <div class="digital-benefits__step-marker">
-            <span class="digital-benefits__step-circle">1</span>
-          </div>
-
-          <div class="digital-benefits__step-main">
-            <h3 class="digital-benefits__step-title">
-              Autoriza el uso de tu tarjeta
-            </h3>
-
-            <div class="digital-benefits__step-card">
-              <div class="digital-benefits__step-card-icon">
-                <div class="digital-benefits__clipboard">
-                  <span class="digital-benefits__clipboard-top"></span>
-                  <span class="digital-benefits__clipboard-check"></span>
-                  <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--1"></span>
-                  <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--2"></span>
-                  <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--3"></span>
-                  <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--4"></span>
+  @if (!showAuthorizedView) {
+    <section class="digital-benefits__steps">
+      <div class="digital-benefits__inner">
+        <h2 class="digital-benefits__steps-title">
+          Empieza a usar tu tarjeta digital en 2 pasos
+        </h2>
+        <div class="digital-benefits__steps-list">
+          <div class="digital-benefits__step">
+            <div class="digital-benefits__step-marker">
+              <span class="digital-benefits__step-circle">1</span>
+            </div>
+            <div class="digital-benefits__step-main">
+              <h3 class="digital-benefits__step-title">
+                Autoriza el uso de tu tarjeta
+              </h3>
+              <div class="digital-benefits__step-card">
+                <div class="digital-benefits__step-card-icon">
+                  <div class="digital-benefits__clipboard">
+                    <span class="digital-benefits__clipboard-top"></span>
+                    <span class="digital-benefits__clipboard-check"></span>
+                    <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--1"></span>
+                    <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--2"></span>
+                    <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--3"></span>
+                    <span class="digital-benefits__clipboard-line digital-benefits__clipboard-line--4"></span>
+                  </div>
+                </div>
+                <div class="digital-benefits__step-card-body">
+                  <p class="digital-benefits__step-text">
+                    Para usar tu tarjeta y acceder a tus descuentos, necesitamos tu autorización.
+                    Podrás anular este permiso en cualquier momento.
+                  </p>
                 </div>
               </div>
-
-              <div class="digital-benefits__step-card-body">
-                <p class="digital-benefits__step-text">
-                  Para usar tu tarjeta y acceder a tus descuentos, necesitamos tu autorización.
-                  Podrás anular este permiso en cualquier momento.
+            </div>
+          </div>
+          <div class="digital-benefits__step">
+            <div class="digital-benefits__step-marker digital-benefits__step-marker--last">
+              <span class="digital-benefits__step-circle">2</span>
+            </div>
+            <div class="digital-benefits__step-main">
+              <h3 class="digital-benefits__step-title">
+                Guarda tu tarjeta en tu celular
+              </h3>
+              <div class="digital-benefits__step-card digital-benefits__step-card--wallet">
+                <span class="digital-benefits__wallet-tag">Llévala contigo</span>
+                <p class="digital-benefits__step-text digital-benefits__step-text--wallet">
+                  Después de la autorización, verás un código QR para guardarla en Google Wallet o Apple Wallet.
+                  Así, tu tarjeta estará lista para usarla desde tu celular.
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="digital-benefits__step">
-          <div class="digital-benefits__step-marker digital-benefits__step-marker--last">
-            <span class="digital-benefits__step-circle">2</span>
-          </div>
-
-          <div class="digital-benefits__step-main">
-            <h3 class="digital-benefits__step-title">
-              Guarda tu tarjeta en tu celular
-            </h3>
-
-            <div class="digital-benefits__step-card digital-benefits__step-card--wallet">
-              <span class="digital-benefits__wallet-tag">Llévala contigo</span>
-
-              <p class="digital-benefits__step-text digital-benefits__step-text--wallet">
-                Después de la autorización, verás un código QR para guardarla en Google Wallet o Apple Wallet.
-                Así, tu tarjeta estará lista para usarla desde tu celular.
-              </p>
-
-              <div class="digital-benefits__wallet-row">
-                <div class="digital-benefits__wallet-item">
-                  <span class="digital-benefits__wallet-logo digital-benefits__wallet-logo--google"></span>
-                  <span class="digital-benefits__wallet-name">Google Wallet</span>
-                </div>
-
-                <span class="digital-benefits__wallet-divider"></span>
-
-                <div class="digital-benefits__wallet-item">
-                  <span class="digital-benefits__wallet-logo digital-benefits__wallet-logo--apple"></span>
-                  <span class="digital-benefits__wallet-name">Apple Wallet</span>
+                <div class="digital-benefits__wallet-row">
+                  <div class="digital-benefits__wallet-item">
+                    <span class="digital-benefits__wallet-logo digital-benefits__wallet-logo--google"></span>
+                    <span class="digital-benefits__wallet-name">Google Wallet</span>
+                  </div>
+                  <span class="digital-benefits__wallet-divider"></span>
+                  <div class="digital-benefits__wallet-item">
+                    <span class="digital-benefits__wallet-logo digital-benefits__wallet-logo--apple"></span>
+                    <span class="digital-benefits__wallet-name">Apple Wallet</span>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div class="digital-benefits__wallet-help-box">
-              <h4 class="digital-benefits__wallet-help-heading">
-                Si no tienes instalada Google Wallet o Apple Wallet
-              </h4>
-
-              <p class="digital-benefits__wallet-help-text">
-                Descarga la billetera digital desde Google Play o App Store,
-                o abre tu tarjeta directamente en el navegador.
-              </p>
-
-              <button
-                class="digital-benefits__wallet-help-link"
-                (click)="onWalletHelpClick($event)">
-                <span class="digital-benefits__wallet-help-link-icon" aria-hidden="true"></span>
-                ¿Qué es una billetera digital?
-              </button>
+              <div class="digital-benefits__wallet-help-box">
+                <h4 class="digital-benefits__wallet-help-heading">
+                  Si no tienes instalada Google Wallet o Apple Wallet
+                </h4>
+                <p class="digital-benefits__wallet-help-text">
+                  Descarga la billetera digital desde Google Play o App Store,
+                  o abre tu tarjeta directamente en el navegador.
+                </p>
+                <button
+                  class="digital-benefits__wallet-help-link"
+                  (click)="onWalletHelpClick($event)">
+                  <span class="digital-benefits__wallet-help-link-icon" aria-hidden="true"></span>
+                  ¿Qué es una billetera digital?
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  }
 
-  <section class="digital-benefits__success" *ngIf="showAuthorizedView">
-    <div class="digital-benefits__inner digital-benefits__inner--narrow">
-    </div>
-  </section>
+  @if (showAuthorizedView) {
+    <section class="digital-benefits__success">
+      <div class="digital-benefits__inner digital-benefits__inner--narrow">
+      </div>
+    </section>
+  }
 
   <section class="digital-benefits__faq" id="faq-billetera">
     <div class="digital-benefits__inner">

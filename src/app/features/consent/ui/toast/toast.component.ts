@@ -6,20 +6,26 @@ import { Subscription } from 'rxjs';
   selector: 'app-toast',
   standalone: false,
   template: `
-    <div class="toast-container" *ngIf="notification">
-      <div class="toast" [ngClass]="getToastClass()">
-        <span class="toast-icon" *ngIf="notification.type === 'success'">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="9" cy="9" r="9" fill="#4caf50"/>
-            <path d="M6 9L8 11L12 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="toast-icon-text" *ngIf="notification.type !== 'success'">{{ getIcon() }}</span>
-        <span class="toast-message">{{ notification.message }}</span>
-        <button type="button" class="toast-close" (click)="onClose()" aria-label="Cerrar">×</button>
+    @if (notification) {
+      <div class="toast-container">
+        <div class="toast" [ngClass]="getToastClass()">
+          @if (notification.type === 'success') {
+            <span class="toast-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="9" r="9" fill="#4caf50"/>
+                <path d="M6 9L8 11L12 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          }
+          @if (notification.type !== 'success') {
+            <span class="toast-icon-text">{{ getIcon() }}</span>
+          }
+          <span class="toast-message">{{ notification.message }}</span>
+          <button type="button" class="toast-close" (click)="onClose()" aria-label="Cerrar">×</button>
+        </div>
       </div>
-    </div>
-  `,
+    }
+    `,
   styles: [`
     .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; animation: slideIn 0.3s ease-out; }
     @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }

@@ -1,3 +1,4 @@
+import { TitleCasePipe } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -5,16 +6,16 @@ import {
   computed,
   EventEmitter,
   inject,
+  OnDestroy,
   OnInit,
   Output,
   signal,
-  WritableSignal,
+  WritableSignal
 } from "@angular/core";
 import { BsModalRef } from "ngx-bootstrap/modal";
+import { ContextualSupportService } from "src/app/core-consent/services/contextual-support.service";
 import { MandateService } from "../../../../core-consent/services/mandate.service";
 import { PermisoDto } from "../../domain/dto/permiso.dto";
-import { ContextualSupportService } from "src/app/core-consent/services/contextual-support.service";
-import { TitleCasePipe } from "@angular/common";
 @Component({
   selector: "app-mandate-modal",
   standalone: false,
@@ -23,13 +24,23 @@ import { TitleCasePipe } from "@angular/common";
   providers:[TitleCasePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MandateModalComponent implements OnInit {
+export class MandateModalComponent implements OnInit, OnDestroy {
+
   private contextualSupportService = inject(ContextualSupportService);
   private titleCasePipe= inject(TitleCasePipe);
   public customTextSignal = this.contextualSupportService.textsSignal();
+  public viewerContainer :Element | null | undefined;
+  public documentoLeidoSignal =signal(false);
+  public scrollHandler = (event: Event) => {
+      const el = this.viewerContainer!;
 
-  totalPaginas: number = 0;
-  finalAlcanzado: boolean = false;
+      const reachedBottom =
+        el.scrollTop + el.clientHeight >= el.scrollHeight - 5;
+
+      if (reachedBottom) {
+        this.documentoLeidoSignal.set(true);
+      }
+    };
   readonly consentSignal: WritableSignal<PermisoDto | undefined> =
     signal(undefined);
   @Output() close = new EventEmitter<{
@@ -47,7 +58,6 @@ export class MandateModalComponent implements OnInit {
     signal(undefined);
 
   public nombreConcentimientoSignal = computed(()=>{
-    debugger
     const consent =this.consentSignalSet();
     if(consent){
       return this.titleCasePipe.transform(consent.nombre);
@@ -55,26 +65,11 @@ export class MandateModalComponent implements OnInit {
       return '';
     }
   })
-
-  
-
-  documentoCargado(cantidadPaginas: Event) {
-    console.log(cantidadPaginas);
-    debugger
-  }
-
-  verificarFinal(paginaActual: number) {
-    debugger
-    if (paginaActual >= this.totalPaginas && this.totalPaginas !== 0) {
-      if (!this.finalAlcanzado) {
-        this.finalAlcanzado = true;
-        this.ejecutarAccion();
-      }
-    }
-  }
-
-  ejecutarAccion() {
-    console.log("¡Has llegado al final del PDF!");
+  documentoCargado() {
+    const iframe = document.querySelector('ng2-pdfjs-viewer iframe') as HTMLIFrameElement;
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+    this.viewerContainer=  iframeDoc?.querySelector('#viewerContainer');
+    this.viewerContainer?.addEventListener('scroll', this.scrollHandler);
   }
   ngOnInit(): void {
     if (this.consentSignal()) {
@@ -84,6 +79,11 @@ export class MandateModalComponent implements OnInit {
       throw new Error(
         "error implementacion , debe pasar consent al componente",
       );
+    }
+  }
+  ngOnDestroy() {
+    if (this.viewerContainer && this.scrollHandler) {
+      this.viewerContainer.removeEventListener('scroll', this.scrollHandler);
     }
   }
 

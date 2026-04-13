@@ -4,33 +4,36 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
   selector: 'app-confirm-modal',
   standalone: false,
   template: `
-    <div class="modal-overlay" *ngIf="isOpen" (click)="onBackdropClick($event)">
-      <div class="modal-container" (click)="$event.stopPropagation()">
-        <div class="modal-header">
-          <h3 class="modal-title">{{ title }}</h3>
-          <button type="button" class="modal-close" (click)="onCancel()">×</button>
-        </div>
-        <div class="modal-body">
-          <p>{{ message }}</p>
-          <a 
-            *ngIf="showViewMandateLink" 
-            class="view-mandate-link" 
-            (click)="onViewMandate()"
-            href="javascript:void(0)">
-            Ver mandato autorizado
-          </a>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn--cancel" (click)="onCancel()">
-            {{ cancelText }}
-          </button>
-          <button type="button" class="btn btn--confirm" (click)="onConfirm()">
-            {{ confirmText }}
-          </button>
+    @if (isOpen) {
+      <div class="modal-overlay" (click)="onBackdropClick($event)">
+        <div class="modal-container" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title">{{ title }}</h3>
+            <button type="button" class="modal-close" (click)="onCancel()">×</button>
+          </div>
+          <div class="modal-body">
+            <p>{{ message }}</p>
+            @if (showViewMandateLink) {
+              <a
+                class="view-mandate-link"
+                (click)="onViewMandate()"
+                href="javascript:void(0)">
+                Ver mandato autorizado
+              </a>
+            }
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn--cancel" (click)="onCancel()">
+              {{ cancelText }}
+            </button>
+            <button type="button" class="btn btn--confirm" (click)="onConfirm()">
+              {{ confirmText }}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  `,
+    }
+    `,
   styles: [`
     .modal-overlay {
       position: fixed;

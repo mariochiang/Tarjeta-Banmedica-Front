@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of } from 'rxjs';
 import { ConsentService } from './consent.service';
 import { Consent, ConsentRequest, ConsentResponse, ConsentStatus, ConsentRegistryStatus, ConsentCatalogStatus } from '../domain/consent.model';
 
@@ -19,28 +19,12 @@ export class ConsentFacade {
     return this.consentService.getConsents();
   }
 
-  authorizeConsent(token: string, rutBeneficiario?: string): Observable<ConsentOperationResult> {
-    return this.consentService.authorizeConsent({
-      token,
-      rutBeneficiario,
-      accepted: true
-    }).pipe(
-      map((response: ConsentResponse) => ({
-        success: response.success,
-        consent: response.data,
-        error: response.error
-      }))
-    );
+  authorizeConsent(token: string, rutBeneficiario?: string): Observable<any> {
+    return of(undefined)
   }
 
-  revokeConsent(token: string): Observable<ConsentOperationResult> {
-    return this.consentService.revokeConsent(token).pipe(
-      map((response: ConsentResponse) => ({
-        success: response.success,
-        consent: response.data,
-        error: response.error
-      }))
-    );
+  revokeConsent(token: string): Observable<any> {
+    return of(undefined)
   }
 
   getMandate(token: string): Observable<{ content: string; mimeType?: string; url?: string }> {

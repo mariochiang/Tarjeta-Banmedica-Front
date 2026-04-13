@@ -1,6 +1,6 @@
 ### STAGE 1: Build ###
 
-FROM ghcr.io/banmedica-org/banmedica.node:stable as builder
+FROM node:24-alpine as builder
 
 ARG ARG_ANGULAR_BUILD=${BUILD_ENV}
 ARG GITHUB_REPOSITORY_OWNER=${GITHUB_REPOSITORY_OWNER}
@@ -25,26 +25,18 @@ RUN npm install --fetch-retries=0 --retry=0 --before $(node -e "const d = new Da
  && npm run ${ARG_ANGULAR_BUILD}
 
 ### STAGE 2: Setup ###
-FROM ghcr.io/banmedica-org/banmedica.nginx:stable
+FROM nginx:1.29.5-alpine-perl
 
-COPY nginx/nginx.conf.tmpl /etc/nginx/conf.d/nginx.conf.tmpl
+## Copy our nginx config template
+COPY nginx/nginx.conf.tmpl /etc/nginx/templates/default.conf.template
 
+## Remove default nginx website, make default.conf writable by OpenShift's user
 RUN set -x \
-    && rm -rf /usr/share/nginx/html/* \
-    && chmod go+w /etc/nginx/conf.d/default.conf \
-    && mkdir -p /usr/share/nginx/html/consentimiento-front
-
-RUN apk add --no-cache wget tar \
-    && wget https://github.com/jwilder/dockerize/releases/download/v0.6.1/dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
-    && tar -C /usr/local/bin -xzvf dockerize-alpine-linux-amd64-v0.6.1.tar.gz \
-    && rm dockerize-alpine-linux-amd64-v0.6.1.tar.gz
-
+	&& rm -rf /usr/share/nginx/html/* \
+	&& chmod go+w /etc/nginx/conf.d/default.conf && mkdir /usr/share/nginx/html/consentimiento-front
 COPY --from=builder /ng-app/dist/consentimiento-front/browser /usr/share/nginx/html/consentimiento-front
 
-RUN chmod -R 777 /var/log/nginx /var/cache/nginx /var/run \
-    && chgrp -R 0 /etc/nginx \
-    && chmod -R g+rwX /etc/nginx
 
+ENV NGINX_PORT=8080
+ENV NGINX_HOST=localhost
 EXPOSE 8080
-
-CMD ["dockerize", "-template", "/etc/nginx/conf.d/nginx.conf.tmpl:/etc/nginx/conf.d/default.conf", "nginx", "-g", "daemon off;"]
