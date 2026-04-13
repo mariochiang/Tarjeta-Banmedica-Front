@@ -24,6 +24,12 @@
         text-align: left;
         font: inherit;
         color: inherit;
+
+        &:focus,
+        &:focus-visible {
+            outline: none;
+            box-shadow: none;
+        }
     }
     @media (min-width: 992px) {
         .collapse-button {

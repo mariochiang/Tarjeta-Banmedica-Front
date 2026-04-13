@@ -43,7 +43,7 @@ export class DigitalBenefitsLandingComponent implements OnInit {
       id: '1',
       question: '¿Qué es la Tarjeta Digital de Beneficios?',
       answer:
-        'Es tu tarjeta virtual para acceder a descuentos y beneficios en establecimientos en convenio con Isapre Banmédica, sin necesidad de tarjeta física.'
+        'Es tu tarjeta digital que te permite acceder  a descuentos en establecimientos en convenio desde tu celular.'
     },
     {
       id: '2',
