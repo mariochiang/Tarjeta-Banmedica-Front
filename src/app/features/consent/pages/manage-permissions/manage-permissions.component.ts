@@ -1,9 +1,8 @@
-import { Component, OnInit, DestroyRef, inject, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ConsentFacade, } from '../../data/consent.facade';
-import { Consent,  } from '../../domain/consent.model';
+import { Component, OnInit, inject, ChangeDetectionStrategy, signal } from '@angular/core';
 import { MandateService } from 'src/app/core-consent/services/mandate.service';
 import { PermisoDto } from '../../domain/dto/permiso.dto';
+import { ContextualSupportService } from 'src/app/core-consent/services/contextual-support.service';
+import { BsModalRef } from 'ngx-bootstrap/modal';
 
 
 
@@ -18,12 +17,16 @@ export class ManagePermissionsComponent implements OnInit {
   consentsSignal = signal<PermisoDto[]>([]);
   isLoadingSignal = signal<boolean>(true);
   isErrorSignal = signal<boolean>(false);
+  private contextualSupportService = inject(ContextualSupportService)
+  public customTextSignal = this.contextualSupportService.textsSignal();
   private mandateService = inject(MandateService);
+  private bsModalRef = inject(BsModalRef);
 
   ngOnInit(): void {
     this.loadConsents();
   }
 
+  
   async loadConsents(): Promise<void> {
     try{
       const res = await this.mandateService.getConsents();
@@ -36,17 +39,11 @@ export class ManagePermissionsComponent implements OnInit {
     }
 
   }
-
-
-
-
-
-
-
-
-
-
- 
-
-
+  public onUpdate(permiso:PermisoDto,index:number){
+    this.consentsSignal.update((c)=>{
+      c[index] = permiso;
+      return c;
+    })
+    
+  }
 }

@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { lastValueFrom, Observable, throwError, timeout } from 'rxjs';
+import { lastValueFrom, Observable, of, throwError, timeout } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ConsentFacade } from '../../features/consent/data/consent.facade';
 import { environment } from '../../../environments/environment';
@@ -105,12 +105,14 @@ export class MandateService {
 
     }
   
-  authorizeConsent(token: string): Promise<unknown> {
-      return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/autorizar`,{token}))
+  authorizeConsent(token: string): Promise<boolean> {
+      return lastValueFrom(of(true))
+      //return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/autorizar`,{token}))
     }
   
-    revokeConsent(token: string): Promise<unknown> {
-      return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/revocar`,{token}))
+    revokeConsent(token: string): Promise<boolean> {
+      return lastValueFrom(of(true))
+      //return lastValueFrom(this.http.post<unknown>(`${environment.FRAMEWORK}${environment.API_V1}/permisos/revocar`,{token}))
  
     }
 }

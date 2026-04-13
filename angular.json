@@ -229,6 +229,28 @@
                   "maximumWarning": "30kb"
                 }
               ]
+            },
+             "dev-banmedica-local": {
+              "baseHref": "/consentimiento-front/",
+              "deployUrl": "/consentimiento-front/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.banmedica.ts"
+                }
+              ]
+              
+            },
+            "dev-vida-tres-local": {
+              "baseHref": "/consentimiento-front/",
+              "deployUrl": "/consentimiento-front/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.vidatres.ts"
+                }
+              ]
+              
             }
           },
           "defaultConfiguration": ""
@@ -258,7 +280,7 @@
               "buildTarget": "consentimiento-front:build:dev-vida-tres"
             },
             "dev-banmedica": {
-              "buildTarget": "consentimiento-front:build:dev-banmedica",
+              "buildTarget": "consentimiento-front:build:dev-banmedica-local"
             },
             "preprod-banmedica": {
               "buildTarget": "consentimiento-front:build:preprod-banmedica"

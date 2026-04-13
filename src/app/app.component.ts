@@ -11,6 +11,7 @@ import { EmbeddedService } from "./core-consent/services/embedded.service";
 import { PersistDataService } from "./core-consent/services/persist-data.service";
 import { IAfiliateSession, IExcecutive } from "./core-consent/models/user.model";
 import { KeyboardActionService } from "./core-consent/services/keyboard-actions/keyboard-action.service";
+import { ContextualSupportService } from "./core-consent/services/contextual-support.service";
 
 
 @Component({
@@ -29,11 +30,12 @@ export class AppComponent implements OnInit {
     private keyboardActionsService: KeyboardActionService,
     private persistDataService:PersistDataService,
     private sopSessionService:SopSessionService,
-    private embeddedService:EmbeddedService
+    private embeddedService:EmbeddedService,
+    private contextualSupportService:ContextualSupportService
   ) {}
 
 
-  ngOnInit(): void {
+  ngOnInit(): void {    
     this.loadUser();
     
   }
@@ -42,6 +44,7 @@ export class AppComponent implements OnInit {
     const userEjecutivo:IExcecutive | null = await this.sopSessionService.getStorageKeyAsync('Ejecutivo');
     this.persistDataService.setExecutive(userEjecutivo)
     this.persistDataService.setUser(user);
+    await this.contextualSupportService.fetchText();
     await this.embeddedService.configurarEmbebido();
     await this.loadAutoatencion();
 

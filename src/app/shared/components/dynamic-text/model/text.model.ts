@@ -6,3 +6,9 @@ export interface IText {
     type: string;
     content: string;
 }
+
+export interface ITextMap {
+  [key: string]: {
+    [key: string]: IText;
+  };
+}

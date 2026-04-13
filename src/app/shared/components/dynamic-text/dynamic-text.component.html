@@ -1,3 +1,9 @@
-@if ( section && name && !!text() ) {
-  <span>{{ text().content }}</span>
+
+@let transformedText = transformedTextSignal();
+@if (transformedText) {
+    @if (transformedText.type === 'html') {
+    <div [innerHTML]="transformedText.content"></div>
+  } @else {
+    {{ transformedText.content }}
+  }
 }

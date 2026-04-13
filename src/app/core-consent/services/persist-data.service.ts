@@ -13,8 +13,8 @@ export class PersistDataService {
   setUser(user: IAfiliateSession) {
     this.user = user;
   }
-  getUser(): IAfiliateSession {
-    return this.user!;
+  getUser(): IAfiliateSession | undefined {
+    return this.user;
   }
 
   public setExecutive(executive:IExcecutive | null) {

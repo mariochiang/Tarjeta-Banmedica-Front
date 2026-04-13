@@ -4,11 +4,6 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: 'consentimiento',
-    redirectTo: 'consentimientos',
-    pathMatch: 'full'
-  },
-  {
-    path: 'consentimientos',
     loadChildren: () => import('./features/consent/consent.module').then(m => m.ConsentModule)
   },
   {

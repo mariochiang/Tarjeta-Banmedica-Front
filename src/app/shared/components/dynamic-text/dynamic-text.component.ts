@@ -1,25 +1,46 @@
-import { Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
-import { IText } from 'src/app/shared/components/dynamic-text/model/text.model';
-import { DynamicTextService } from './dynamic-text.service';
+import { Component, computed, input } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { IText } from "./model/text.model";
 
 @Component({
-  selector: 'app-dynamic-text',
-  templateUrl: './dynamic-text.component.html',
-  styleUrls: ['./dynamic-text.component.scss'],
-  standalone: true
+  selector: "app-dynamic-text",
+  templateUrl: "./dynamic-text.component.html",
+  imports: [CommonModule],
+  styleUrls: ["./dynamic-text.component.scss"],
+  standalone: true,
 })
-export class DynamicTextComponent implements OnInit {
+export class DynamicTextComponent {
+  _itemTextSignal = input.required<IText>({ alias: "inputText" });
 
-  dynamicTextService: DynamicTextService = inject( DynamicTextService );
-  text: WritableSignal<IText> = signal<IText>( undefined );
-  @Input() section: string;
-  @Input() name: string;
+  _inputValuesSignal = input<{ [key: string]: string | number } | null>(null, {
+    alias: "inputValues",
+  });
+  _auxTextSignal = input<string | null>(null);
 
-  constructor() {
-  }
+  transformedTextSignal = computed<IText | null>(() => {
+    const value = this._itemTextSignal() ?? {
+      type: "html",
+      content: this._auxTextSignal(),
+      groupCode: "",
+      moduleID: "",
+      name: "",
+      section: "",
+    };
 
-  async ngOnInit(): Promise<void> {
-    this.text.set( await this.dynamicTextService.getText( this.section, this.name ));
-  }
+    const values = this._inputValuesSignal();
 
+    if (!values || !value.content) {
+      return value;
+    }
+
+    const transformedContent = value.content.replace(
+      /{{\s*(\w+)\s*}}/g,
+      (_, key) => String(values[key]) ?? "",
+    );
+
+    return {
+      ...value,
+      content: transformedContent,
+    };
+  });
 }

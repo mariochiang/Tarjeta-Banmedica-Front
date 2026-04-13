@@ -1,7 +1,10 @@
 
 <!-- Mantenr esta sección -->
-<div id="iosfix" class="p-5 mb-3 container">
-  <router-outlet></router-outlet>
+<div id="iosfix" class="py-5 mb-3 container">
+  @if(iniciado()){
+    <router-outlet></router-outlet>
+
+  }
 </div>
 
 <ng-template #spinner>

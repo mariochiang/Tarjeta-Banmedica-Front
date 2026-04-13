@@ -48,9 +48,11 @@ export class EmbeddedService {
     });
   }
 
-  async isModuloAutoatencion(): Promise<boolean> {
-    const affiliate = this.persistentDataService.getUser()!;
-
+  isModuloAutoatencion(): boolean {
+    const affiliate = this.persistentDataService.getUser();
+    if(!affiliate){
+      return false;
+    }
     return affiliate.origin != null && affiliate.origin === "MAA";
   }
 }

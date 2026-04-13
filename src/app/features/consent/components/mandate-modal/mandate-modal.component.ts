@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  computed,
   EventEmitter,
   inject,
   OnInit,
@@ -12,14 +13,23 @@ import {
 import { BsModalRef } from "ngx-bootstrap/modal";
 import { MandateService } from "../../../../core-consent/services/mandate.service";
 import { PermisoDto } from "../../domain/dto/permiso.dto";
+import { ContextualSupportService } from "src/app/core-consent/services/contextual-support.service";
+import { TitleCasePipe } from "@angular/common";
 @Component({
   selector: "app-mandate-modal",
   standalone: false,
   templateUrl: "./mandate-modal.component.html",
   styleUrls: ["./mandate-modal.component.scss"],
+  providers:[TitleCasePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MandateModalComponent implements OnInit {
+  private contextualSupportService = inject(ContextualSupportService);
+  private titleCasePipe= inject(TitleCasePipe);
+  public customTextSignal = this.contextualSupportService.textsSignal();
+
+  totalPaginas: number = 0;
+  finalAlcanzado: boolean = false;
   readonly consentSignal: WritableSignal<PermisoDto | undefined> =
     signal(undefined);
   @Output() close = new EventEmitter<{
@@ -33,9 +43,42 @@ export class MandateModalComponent implements OnInit {
 
   private cdr = inject(ChangeDetectorRef);
   private bsModalRef = inject(BsModalRef);
+  public consentSignalSet: WritableSignal<PermisoDto | undefined> =
+    signal(undefined);
 
+  public nombreConcentimientoSignal = computed(()=>{
+    debugger
+    const consent =this.consentSignalSet();
+    if(consent){
+      return this.titleCasePipe.transform(consent.nombre);
+    } else{
+      return '';
+    }
+  })
+
+  
+
+  documentoCargado(cantidadPaginas: Event) {
+    console.log(cantidadPaginas);
+    debugger
+  }
+
+  verificarFinal(paginaActual: number) {
+    debugger
+    if (paginaActual >= this.totalPaginas && this.totalPaginas !== 0) {
+      if (!this.finalAlcanzado) {
+        this.finalAlcanzado = true;
+        this.ejecutarAccion();
+      }
+    }
+  }
+
+  ejecutarAccion() {
+    console.log("¡Has llegado al final del PDF!");
+  }
   ngOnInit(): void {
     if (this.consentSignal()) {
+      this.consentSignalSet.set({ ...this.consentSignal()! });
       this.loadMandate();
     } else {
       throw new Error(
@@ -60,15 +103,22 @@ export class MandateModalComponent implements OnInit {
     this.bsModalRef.hide();
   }
 
-  onAuthorize(): void {
-    if (this.acceptedSignal()) {
-      this.close.emit({ autoriza: true, consent: this.consentSignal()! });
-      this.bsModalRef.hide();
-    }
-  }
+  onSubmit(): void {
+    const consent = { ...this.consentSignal()! };
 
-  onRevoke(): void {
-    this.close.emit({ autoriza: false, consent: this.consentSignal()! });
+    if (consent.estado === "SIN_AUTORIZACION") {
+      try {
+        this.mandateService.authorizeConsent(consent.token);
+      } catch (err) {}
+
+      this.close.emit({ autoriza: true, consent });
+    } else {
+      try {
+        this.mandateService.revokeConsent(consent.token);
+      } catch (err) {}
+      this.close.emit({ autoriza: false, consent });
+    }
+
     this.bsModalRef.hide();
   }
 

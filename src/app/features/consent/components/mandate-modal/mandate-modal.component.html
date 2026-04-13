@@ -1,9 +1,15 @@
-@let consent = consentSignal();
+@let consent = consentSignalSet();
+@let modalAdm = customTextSignal().modalAdm;
 @if (consent) {
   @let consentimientoAutorizado = consent.estado === "AUTORIZADO";
   <div class="modal-header">
     <h5 class="modal-title">
-      <strong>Autorización de {{ consent.nombre | titlecase }}</strong>
+      <strong>
+        <app-dynamic-text
+                [inputText]="modalAdm.titulo"
+                [inputValues]="{consent:nombreConcentimientoSignal()}"
+              ></app-dynamic-text>
+      </strong>
     </h5>
     <button
       type="button"
@@ -30,6 +36,7 @@
             [print]="false"
             [openFile]="false"
             [viewBookmark]="false"
+            (onPageChange)="verificarFinal($event)">
           ></ng2-pdfjs-viewer>
         </div>
       }
@@ -47,7 +54,10 @@
             (change)="checkboxUpdate()"
           />
           <label class="custom-control-label" for="acceptCheckbox">
-            Acepto la autorización de {{ consent.nombre | titlecase }}.
+            <app-dynamic-text
+                [inputText]="modalAdm.checkbox"
+                [inputValues]="{consent:nombreConcentimientoSignal()}"
+              ></app-dynamic-text>
           </label>
         </div>
       </div>
@@ -66,25 +76,22 @@
             CANCELAR
           </button>
         </div>
-        <div class="col-12 col-md-4 col-xl-3">
-          @if (consentimientoAutorizado) {
-            <button
-              type="button"
-              class="btn btn-outline-primary w-100"
-              (click)="onRevoke()"
-            >
-              <span>ANULAR AUTORIZACIÓN</span>
-            </button>
-          } @else {
-            <button
-              type="button"
-              class="btn btn-primary w-100"
-              [disabled]="!acceptedSignal()"
-              (click)="onAuthorize()"
-            >
-              <span>AUTORIZAR</span>
-            </button>
-          }
+        <div class="col-12 col-md-4 col-xl-3 mt-3 mt-md-0">
+          <button
+            type="button"
+            class="btn btn-primary w-100"
+            (click)="onSubmit()"
+          >
+            @if (consentimientoAutorizado) {
+              <app-dynamic-text
+                [inputText]="modalAdm.boton_anular_autorizacion"
+              ></app-dynamic-text>
+            } @else {
+              <app-dynamic-text
+                [inputText]="modalAdm.boton_autorizacion"
+              ></app-dynamic-text>
+            }
+          </button>
         </div>
       </div>
     </div>
