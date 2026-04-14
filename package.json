@@ -44,6 +44,7 @@
     "ng2-pdfjs-viewer": "^25.0.18",
     "ngx-bootstrap": "^20.0.0",
     "ngx-panzoom": "~19.0.0",
+    "ngx-toastr": "^19.0.0",
     "rxjs": "7.8.2",
     "jquery": "^3.7.1",
     "swiper": "^12.1.3",

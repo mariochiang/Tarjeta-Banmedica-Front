@@ -36,7 +36,7 @@ jobs:
       - uses: banmedilabs/action-build-nodejs@v2.0.3
         with:
           # Versión de Node Core a utilizar
-          node-version: '20'
+          node-version: '24'
           build-tool: 'npm'
           install-arg: ''
           # Ruta donde se guardará el artefacto generado
