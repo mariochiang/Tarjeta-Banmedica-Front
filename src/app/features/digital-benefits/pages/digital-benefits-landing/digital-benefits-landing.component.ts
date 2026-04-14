@@ -3,6 +3,8 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
+  ElementRef,
+  ViewChild,
   inject,
   OnInit
 } from '@angular/core';
@@ -33,9 +35,13 @@ export interface FaqItem {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DigitalBenefitsLandingComponent implements OnInit {
+  @ViewChild('categoriesCarousel', { static: false })
+  categoriesCarousel!: ElementRef<HTMLDivElement>;
+
   showAuthorizedView = false;
   isModalOpen = false;
   modalOperationLoading = false;
+  activeCategoryIndex = 0;
   consent: Consent = createDigitalBenefitsCardConsent();
 
   readonly faqItems: FaqItem[] = [
@@ -213,6 +219,43 @@ export class DigitalBenefitsLandingComponent implements OnInit {
     event.preventDefault();
     this.cdr.markForCheck();
     setTimeout(() => document.getElementById('collapse3')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+  }
+
+  onCategoriesScroll(): void {
+    if (!this.categoriesCarousel) {
+      return;
+    }
+
+    const container = this.categoriesCarousel.nativeElement;
+    const cardWidth = 251 + 12;
+    const rawIndex = Math.round(container.scrollLeft / cardWidth);
+    const maxIndex = Math.max(this.categories.length - 1, 0);
+    const nextIndex = Math.min(Math.max(rawIndex, 0), maxIndex);
+
+    if (this.activeCategoryIndex !== nextIndex) {
+      this.activeCategoryIndex = nextIndex;
+      this.cdr.markForCheck();
+    }
+  }
+
+  goToCategorySlide(index: number): void {
+    if (!this.categoriesCarousel) {
+      return;
+    }
+
+    const safeIndex = Math.min(Math.max(index, 0), this.categories.length - 1);
+    const container = this.categoriesCarousel.nativeElement;
+    const cardWidth = 251 + 12;
+
+    container.scrollTo({
+      left: safeIndex * cardWidth,
+      behavior: 'smooth'
+    });
+
+    if (this.activeCategoryIndex !== safeIndex) {
+      this.activeCategoryIndex = safeIndex;
+      this.cdr.markForCheck();
+    }
   }
 
   private buildFaqCustomText(): { questions: Record<string, { content: string }> } {

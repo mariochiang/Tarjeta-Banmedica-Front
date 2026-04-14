@@ -30,9 +30,14 @@
         <h2 class="digital-benefits__categories-title">
           Conoce los descuentos disponibles en distintas categorías
         </h2>
-        <div class="digital-benefits__categories-grid">
-          @for (category of categories; track category) {
+
+        <div
+          #categoriesCarousel
+          class="digital-benefits__categories-grid"
+          (scroll)="onCategoriesScroll()">
+          @for (category of categories; track category; let i = $index) {
             <app-category-card
+              class="digital-benefits__category-item"
               [title]="category.title"
               [description]="category.description"
               [image]="category.image"
@@ -40,6 +45,20 @@
             </app-category-card>
           }
         </div>
+
+        <div class="digital-benefits__categories-dots" aria-label="Indicadores del carrusel">
+          @for (category of categories; track category; let i = $index) {
+            <button
+              type="button"
+              class="digital-benefits__categories-dot"
+              [class.digital-benefits__categories-dot--active]="activeCategoryIndex === i"
+              [attr.aria-label]="'Ir a la categoría ' + (i + 1)"
+              [attr.aria-pressed]="activeCategoryIndex === i"
+              (click)="goToCategorySlide(i)">
+            </button>
+          }
+        </div>
+
         <p class="digital-benefits__categories-note">
           *La disponibilidad de los beneficios puede variar según el convenio.
         </p>
@@ -82,6 +101,7 @@
               </div>
             </div>
           </div>
+
           <div class="digital-benefits__step">
             <div class="digital-benefits__step-marker digital-benefits__step-marker--last">
               <span class="digital-benefits__step-circle">2</span>
